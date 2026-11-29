@@ -151,7 +151,9 @@ abstract class iworks_posttypes {
 						delete_post_meta( $post->ID, $option_name );
 					} else {
 						if ( isset( $data['type'] ) && 'date' == $data['type'] ) {
-							$value = strtotime( $value );
+							$value = absint( strtotime( $value ) );
+						} elseif ( is_string( $value ) ) {
+							$value = sanitize_text_field( $value );
 						}
 						/**
 						 * filter

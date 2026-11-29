@@ -113,11 +113,33 @@ class iworks_posttype_map extends iworks_posttypes {
 	}
 
 	public function event_data( $post ) {
+		wp_nonce_field( 'ipm_save_meta', 'ipm_meta_nonce' );
 		$this->get_meta_box_content( $post, $this->fields, __FUNCTION__ );
 	}
 
 
 	public function save_post_meta( $post_id, $post, $update ) {
+		/**
+		 * verify intent (nonce) and authorization (capability)
+		 */
+		if (
+			! isset( $_POST['ipm_meta_nonce'] )
+			|| ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['ipm_meta_nonce'] ) ), 'ipm_save_meta' )
+		) {
+			return;
+		}
+		if ( ! current_user_can( 'edit_post', $post_id ) ) {
+			return;
+		}
+		/**
+		 * do not save on autosave / revisions
+		 */
+		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+			return;
+		}
+		if ( wp_is_post_revision( $post_id ) ) {
+			return;
+		}
 		$this->save_post_meta_fields( $post_id, $post, $update, $this->fields );
 	}
 
@@ -133,12 +155,27 @@ class iworks_posttype_map extends iworks_posttypes {
 	public function custom_columns( $column, $post_id ) {
 		switch ( $column ) {
 			case 'date_start':
-				echo get_post_meta( $post_id, $this->options->get_option_name( 'event_data_date_start' ), true );
+				echo esc_html( $this->get_column_date( $post_id, 'event_data_date_start' ) );
 				break;
 			case 'date_end':
-				echo get_post_meta( $post_id, $this->options->get_option_name( 'event_data_date_end' ), true );
+				echo esc_html( $this->get_column_date( $post_id, 'event_data_date_end' ) );
 				break;
 		}
+	}
+
+	/**
+	 * Get formatted, escaped date for admin columns.
+	 *
+	 * @param int    $post_id Post ID.
+	 * @param string $meta_name Meta field name.
+	 * @return string Formatted date or empty string.
+	 */
+	private function get_column_date( $post_id, $meta_name ) {
+		$value = get_post_meta( $post_id, $this->options->get_option_name( $meta_name ), true );
+		if ( empty( $value ) || ! is_numeric( $value ) ) {
+			return '';
+		}
+		return date_i18n( get_option( 'date_format' ), absint( $value ) );
 	}
 
 	/**

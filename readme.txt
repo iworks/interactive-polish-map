@@ -55,6 +55,14 @@ There are 3 ways to install this plugin:
 
 == Changelog ==
 
+= 2.1.0 - 2026-xx-xx =
+* SECURITY: Added nonce and capability checks (`edit_post`) when saving Map meta fields.
+* SECURITY: Meta values are sanitized on save (dates stored as integers, strings via `sanitize_text_field()`).
+* SECURITY: Meta values are escaped in the admin list table (`esc_html()`).
+* SECURITY: Options sanitization improved — colors use `sanitize_hex_color()`, radio options are validated against allowlists.
+* SECURITY: Widget output is sanitized and escaped; removed broken cache and `extract()` usage.
+* FIXED: Widget translations were using a wrong text domain (`interactive_polish_map` instead of `interactive-polish-map`).
+
 = 2.0.3 - 2025-02-23 =
 * The [iWorks Options](https://github.com/iworks/wordpress-options-class) module has been updated to 2.9.6.
 * The [iWorks Rate](https://github.com/iworks/iworks-rate) module has been updated to 2.2.3.

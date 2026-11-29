@@ -7,9 +7,9 @@ class InteractivePolishMapWidget extends WP_Widget {
 	function __construct() {
 		parent::__construct(
 			__CLASS__,
-			$name = __( 'Interactive Polish Map', 'interactive_polish_map' ),
+			$name = __( 'Interactive Polish Map', 'interactive-polish-map' ),
 			array(
-				'description' => __( 'Widget is used to place interactive polish map.', 'interactive_polish_map' ),
+				'description' => __( 'Widget is used to place interactive polish map.', 'interactive-polish-map' ),
 				'classname'   => 'interactive_polish_map',
 			)
 		);
@@ -21,31 +21,18 @@ class InteractivePolishMapWidget extends WP_Widget {
 
 	/** @see WP_Widget::widget */
 	function widget( $args, $instance ) {
-		/**
-		 * cache id for wp_cache object
-		 */
-		$cache_id = 'InteractivePolishMapWidget' . $args['widget_id'];
-		/**
-		 * content
-		 */
-		$content = wp_cache_get( $cache_id, 'InteractivePolishMapWidget' );
-		$content = false;
-		if ( $content === false ) {
-			extract( $args );
-			$title    = apply_filters( 'widget_title', $instance['title'] );
-			$content  = $before_widget;
-			$content .= $before_title . $title . $after_title;
-			$content .= do_shortcode(
-				sprintf(
-					'[interactive-polish-map style="%s" menu="%s"]',
-					$instance['type'],
-					$instance['menu']
-				)
-			);
-			$content .= $after_widget;
-		}
-		wp_cache_set( $cache_id, $content, 'InteractivePolishMapWidget', 1800 );
-		echo $content;
+		$title   = isset( $instance['title'] ) ? apply_filters( 'widget_title', $instance['title'] ) : '';
+		$content = $args['before_widget'];
+		$content .= $args['before_title'] . $title . $args['after_title'];
+		$content .= do_shortcode(
+			sprintf(
+				'[interactive-polish-map style="%s" menu="%s"]',
+				isset( $instance['type'] ) ? absint( $instance['type'] ) : 400,
+				isset( $instance['menu'] ) ? sanitize_text_field( $instance['menu'] ) : 'after'
+			)
+		);
+		$content .= $args['after_widget'];
+		echo $content; // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts above.
 	}
 
 	public function update( $new_instance, $old_instance ) {
@@ -79,7 +66,7 @@ class InteractivePolishMapWidget extends WP_Widget {
 		printf(
 			'<p><label for="%s">%s <input type="number" id="%s" name="%s" value="%d" /></label></p>',
 			$this->get_field_id( 'type' ),
-			__( 'Map width', 'interactive_polish_map' ),
+			__( 'Map width', 'interactive-polish-map' ),
 			$this->get_field_id( 'type' ),
 			$this->get_field_name( 'type' ),
 			$current
@@ -97,15 +84,15 @@ class InteractivePolishMapWidget extends WP_Widget {
 		foreach ( $this->options->get_values( 'menu' )  as $value => $data ) {
 			$select .= sprintf(
 				'<option value="%s"%s>%s</option>',
-				$value,
+				esc_attr( $value ),
 				( $value == $current ) ? ' selected="selected"' : '',
-				$data['label']
+				esc_html( $data['label'] )
 			);
 		}
 		printf(
 			'<p><label for="%s">%s <select id="%s" name="%s">%s</select></label></p>',
 			$this->get_field_id( 'menu' ),
-			__( 'Display list', 'interactive_polish_map' ),
+			__( 'Display list', 'interactive-polish-map' ),
 			$this->get_field_id( 'menu' ),
 			$this->get_field_name( 'menu' ),
 			$select

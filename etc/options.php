@@ -44,7 +44,7 @@ function iworks_interactive_polish_map_options() {
 					'after-two-columns'   => array( 'label' => __( 'After two columns', 'interactive-polish-map' ) ),
 					'after-three-columns' => array( 'label' => __( 'After three columns', 'interactive-polish-map' ) ),
 				),
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'iworks_interactive_polish_map_sanitize_menu',
 			),
 			array(
 				'name'              => 'style',
@@ -56,14 +56,14 @@ function iworks_interactive_polish_map_options() {
 					'own'     => array( 'label' => __( 'My own', 'interactive-polish-map' ) ),
 					'auto'    => array( 'label' => __( 'Auto Adjust', 'interactive-polish-map' ) ),
 				),
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'iworks_interactive_polish_map_sanitize_style',
 			),
 			array(
 				'name'              => 'color',
 				'type'              => 'wpColorPicker',
 				'class'             => 'short-text',
 				'th'                => __( 'Foreground color', 'interactive-polish-map' ),
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'sanitize_hex_color',
 				'default'           => '#4d80b3',
 				'use_name_as_id'    => true,
 			),
@@ -72,7 +72,7 @@ function iworks_interactive_polish_map_options() {
 				'type'              => 'wpColorPicker',
 				'class'             => 'short-text',
 				'th'                => __( 'Border Color', 'interactive-polish-map' ),
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'sanitize_hex_color',
 				'default'           => '#666',
 				'use_name_as_id'    => true,
 			),
@@ -141,4 +141,26 @@ function iworks_interactive_polish_map_options_loved_this_plugin( $iworks_intera
 	<li><a href="<?php _ex( 'https://wordpress.org/plugins/interactive-polish-map/', 'plugin home page on WordPress.org', 'interactive-polish-map' ); ?>"><?php _e( 'Link to it so others can easily find it', 'interactive-polish-map' ); ?></a></li>
 </ul>
 	<?php
+}
+
+/**
+ * Allowlist sanitizer for the "menu" radio option.
+ *
+ * @param string $value Raw value.
+ * @return string Valid value or default.
+ */
+function iworks_interactive_polish_map_sanitize_menu( $value ) {
+	$allowed = array( 'hide', 'left', 'right', 'before', 'after', 'after-two-columns', 'after-three-columns' );
+	return in_array( $value, $allowed, true ) ? $value : 'after';
+}
+
+/**
+ * Allowlist sanitizer for the "style" radio option.
+ *
+ * @param string $value Raw value.
+ * @return string Valid value or default.
+ */
+function iworks_interactive_polish_map_sanitize_style( $value ) {
+	$allowed = array( 'default', 'own', 'auto' );
+	return in_array( $value, $allowed, true ) ? $value : 'default';
 }
