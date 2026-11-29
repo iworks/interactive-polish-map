@@ -1,5 +1,5 @@
 # Copyright (C) 2026 Marcin Pietrzak
-# This file is distributed under the GPLv2 or later.
+# This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
 "Project-Id-Version: Interactive Polish Map PLUGIN_VERSION\n"
@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T17:32:38+00:00\n"
+"POT-Creation-Date: 2026-11-29T18:14:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: interactive-polish-map\n"
@@ -226,13 +226,17 @@ msgstr ""
 msgid "There is legacy configuration, which can be imported in new format."
 msgstr ""
 
-#: includes/iworks/class-interactive-polish-map.php:672
+#: includes/iworks/class-interactive-polish-map.php:674
 msgid "Import"
 msgstr ""
 
 #: includes/iworks/interactive-polish-map/class-interactive-polish-map-widget.php:32
 #: snippets/widget_map.php:11
 msgid "Widget is used to place interactive polish map."
+msgstr ""
+
+#: includes/iworks/interactive-polish-map/class-interactive-polish-map-widget.php:90
+msgid "Title:"
 msgstr ""
 
 #: includes/iworks/interactive-polish-map/class-interactive-polish-map-widget.php:105

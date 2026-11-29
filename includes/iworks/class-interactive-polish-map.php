@@ -657,19 +657,21 @@ class iworks_interactive_polish_map extends iworks {
 	public function admin_notice_import() {
 		?>
 	<div class="notice notice-info">
-		<p><?php _e( 'There is legacy configuration, which can be imported in new format.', 'interactive-polish-map' ); ?></p>
+		<p><?php esc_html_e( 'There is legacy configuration, which can be imported in new format.', 'interactive-polish-map' ); ?></p>
 		<?php
 		printf(
 			'<p><a href="%s" class="button">%s</a></p>',
-			add_query_arg(
-				array(
-					'page'     => 'ipm_index',
-					'import'   => 'legacy',
-					'_wpnonce' => wp_create_nonce( 'import' ),
-				),
-				'themes.php'
+			esc_url(
+				add_query_arg(
+					array(
+						'page'     => 'ipm_index',
+						'import'   => 'legacy',
+						'_wpnonce' => wp_create_nonce( 'import' ),
+					),
+					'themes.php'
+				)
 			),
-			__( 'Import', 'interactive-polish-map' )
+			esc_html__( 'Import', 'interactive-polish-map' )
 		);
 		?>
 	</div>

@@ -173,11 +173,11 @@ abstract class iworks_posttypes {
 			}
 			$content .= $this->options->get_field_by_type( $type, $name, $value, $args );
 			if ( isset( $data['description'] ) ) {
-				$content .= sprintf( '<p class="description">%s</p>', $data['description'] );
+				$content .= sprintf( '<p class="description">%s</p>', wp_kses_post( $data['description'] ) );
 			}
 			$content .= '</div>';
 		}
-		echo $content;
+		echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
 	}
 
 	/**

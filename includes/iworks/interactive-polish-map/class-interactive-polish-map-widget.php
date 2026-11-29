@@ -86,10 +86,10 @@ class InteractivePolishMapWidget extends WP_Widget {
 		 */
 		printf(
 			'<p><label for="%s">%s <input class="widefat" id="%s" name="%s" type="text" value="%s" /></label></p>',
-			$this->get_field_id( 'title' ),
-			__( 'Title:' ),
-			$this->get_field_id( 'title' ),
-			$this->get_field_name( 'title' ),
+			esc_attr( $this->get_field_id( 'title' ) ),
+			esc_html__( 'Title:', 'interactive-polish-map' ),
+			esc_attr( $this->get_field_id( 'title' ) ),
+			esc_attr( $this->get_field_name( 'title' ) ),
 			isset( $instance['title'] ) ? esc_attr( $instance['title'] ) : ''
 		);
 		/**
@@ -101,11 +101,11 @@ class InteractivePolishMapWidget extends WP_Widget {
 		}
 		printf(
 			'<p><label for="%s">%s <input type="number" id="%s" name="%s" value="%d" /></label></p>',
-			$this->get_field_id( 'type' ),
-			__( 'Map width', 'interactive-polish-map' ),
-			$this->get_field_id( 'type' ),
-			$this->get_field_name( 'type' ),
-			$current
+			esc_attr( $this->get_field_id( 'type' ) ),
+			esc_html__( 'Map width', 'interactive-polish-map' ),
+			esc_attr( $this->get_field_id( 'type' ) ),
+			esc_attr( $this->get_field_name( 'type' ) ),
+			absint( $current )
 		);
 		/**
 		 * menu
@@ -127,11 +127,11 @@ class InteractivePolishMapWidget extends WP_Widget {
 		}
 		printf(
 			'<p><label for="%s">%s <select id="%s" name="%s">%s</select></label></p>',
-			$this->get_field_id( 'menu' ),
-			__( 'Display list', 'interactive-polish-map' ),
-			$this->get_field_id( 'menu' ),
-			$this->get_field_name( 'menu' ),
-			$select
+			esc_attr( $this->get_field_id( 'menu' ) ),
+			esc_html__( 'Display list', 'interactive-polish-map' ),
+			esc_attr( $this->get_field_id( 'menu' ) ),
+			esc_attr( $this->get_field_name( 'menu' ) ),
+			$select // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- each <option> is escaped above.
 		);
 	}
 

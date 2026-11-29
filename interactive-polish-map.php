@@ -3,13 +3,13 @@
  * Plugin Name:       Interactive Polish Map
  * Plugin URI:        http://iworks.pl/interactive-polish-map/
  * Description:       PLUGIN_DESCRIPTION
- * Requires at least: 5.0
+ * Requires at least: 5.6
  * Requires PHP:      7.2
  * Version:           PLUGIN_VERSION
  * Author:            Marcin Pietrzak
  * Author URI:        http://iworks.pl/
- * License:           GPLv2 or later
- * License URI:       http://www.gnu.org/licenses/gpl-2.0.html
+ * License:           GPLv3 or later
+ * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain:       interactive-polish-map
  * Domain Path:       /languages
  *
@@ -17,7 +17,7 @@
 Copyright 2013-PLUGIN_TILL_YEAR Marcin Pietrzak (marcin@iworks.pl)
 
 this program is free software; you can redistribute it and/or modify
-it under the terms of the GNU General Public License, version 2, as
+it under the terms of the GNU General Public License, version 3, as
 published by the Free Software Foundation.
 
 This program is distributed in the hope that it will be useful,

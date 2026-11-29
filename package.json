@@ -19,7 +19,7 @@
         }
     ],
     "requires": {
-        "WordPress": "5.0",
+        "WordPress": "5.6",
         "PHP": "8.0"
     },
     "tested": {

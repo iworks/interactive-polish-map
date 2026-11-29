@@ -172,7 +172,7 @@ class iworks {
 			 * start row
 			 */
 			echo '<tr>';
-			printf( '<th scope="row" style="width: 130px">%s</th>', $data['title'] );
+			printf( '<th scope="row" style="width: 130px">%s</th>', esc_html( $data['title'] ) );
 			echo '<td>';
 			switch ( $data['type'] ) {
 				case 'number':
@@ -185,7 +185,7 @@ class iworks {
 						'<input type="number" name="%s" value="%d" %s />',
 						esc_attr( $key ),
 						intval( $value ),
-						$extra
+						$extra // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped/intval'd at build time above.
 					);
 					break;
 				case 'date':
@@ -195,8 +195,8 @@ class iworks {
 					}
 					printf(
 						'<input type="text" class="datepicker" name="%s" value="%s" />',
-						$this->get_meta_name( $name ),
-						$date
+						esc_attr( $this->get_meta_name( $name ) ),
+						esc_attr( $date )
 					);
 					break;
 			}

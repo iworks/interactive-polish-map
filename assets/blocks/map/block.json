@@ -1,5 +1,5 @@
 {
-    "apiVersion": 2,
+    "apiVersion": 3,
     "name": "interactive-polish-map/map",
     "title": "Map",
     "category": "widgets",
@@ -19,7 +19,7 @@
     "editorStyle": "ipm_map-editor",
     "style": "ipm-block-map",
     "example": {
-        "size":400,
+        "size": 400,
         "menu": "hide"
     }
 }
