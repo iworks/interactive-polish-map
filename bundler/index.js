@@ -30,6 +30,7 @@ import {
 import { prettierFile } from "./tools.mjs";
 import { makeZip } from "./makeZip.mjs";
 import { makePot } from "./makePot.mjs";
+import { pluginCheck } from "./pluginCheck.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -198,6 +199,9 @@ const modes = {
 	"build:github": () => build("github"),
 	"make-pot": () => executionTime("make-pot", () => makePot(false)),
 	"update-libs": () => updateLibraries(),
+	"plugin-check": async () => {
+		await pluginCheck(config.name, config.version);
+	},
 };
 
 if (!modes[mode]) {

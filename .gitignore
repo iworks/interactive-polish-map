@@ -5,3 +5,5 @@ bun.lock
 bun.lockb
 release
 languages/*~
+wp-cli.phar
+plugin-check.log
