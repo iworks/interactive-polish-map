@@ -129,6 +129,52 @@ class iworks_interactive_polish_map extends iworks {
 		$this->version    = 'PLUGIN_VERSION';
 		$this->capability = apply_filters( 'interactive_polish_map_capability', 'manage_options' );
 		/**
+		 * WordPress Hooks
+		 */
+		add_action( 'admin_init', array( $this, 'admin_init' ) );
+		add_action( 'admin_init', array( $this, 'check_for_upgrade' ) );
+		add_action( 'init', array( $this, 'action_init_setup' ), 0 );
+		add_action( 'init', array( $this, 'register_post_type' ), 0 );
+		add_action( 'init', array( $this, 'register_assets' ), 0 );
+		add_action( 'init', array( $this, 'register_blocks' ) );
+		add_action( 'init', array( $this, 'action_init_register_iworks_rate' ), PHP_INT_MAX );
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_assets' ) );
+		add_action( 'widgets_init', array( $this, 'register_widgets' ) );
+		/**
+		 * WordPress Shortcodes
+		 */
+		add_shortcode( 'mapa-polski', array( $this, 'shortcode' ) );
+		add_shortcode( 'interactive-polish-map', array( $this, 'shortcode' ) );
+		/**
+		 * iWorks Rate Class
+		 */
+		add_filter( 'iworks_rate_notice_logo_style', array( $this, 'filter_plugin_logo' ), 10, 2 );
+		add_filter( 'iworks_rate_settings_page_url_' . 'interactive-polish-map', array( $this, 'filter_get_setting_page_url' ) );
+		/**
+		 * iWorks Interactive Polish Map
+		 */
+		add_filter( 'iworks_interactive_polish_map_menu_legacy', array( $this, 'convert_legacy_menu_value' ) );
+		/**
+		 * load github updater class
+		 *
+		 * The file is present only in the github flavor build; the wporg
+		 * build excludes it, so the check keeps wporg installs clean.
+		 */
+		$filename = __DIR__ . '/interactive-polish-map/class-interactive-polish-map-github.php';
+		if ( is_file( $filename ) ) {
+			include_once $filename;
+			new iworks_interactive_polish_map_github();
+		}
+	}
+
+	/**
+	 * Init setup — build the translated provinces names.
+	 *
+	 * Runs on init so the strings are translated after the textdomain
+	 * can be loaded.
+	 */
+	public function action_init_setup() {
+		/**
 		 * provinces names
 		 */
 		$this->provinces_names = array(
@@ -149,30 +195,6 @@ class iworks_interactive_polish_map extends iworks {
 			'greater-poland'    => __( 'Greater-Poland', 'interactive-polish-map' ),
 			'west-pomerania'    => __( 'West-Pomerania', 'interactive-polish-map' ),
 		);
-		/**
-		 * WordPress Hooks
-		 */
-		add_action( 'admin_init', array( $this, 'admin_init' ) );
-		add_action( 'admin_init', array( $this, 'check_for_upgrade' ) );
-		add_action( 'init', array( $this, 'register_post_type' ), 0 );
-		add_action( 'init', array( $this, 'register_assets' ), 0 );
-		add_action( 'init', array( $this, 'register_blocks' ) );
-		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_assets' ) );
-		add_action( 'widgets_init', array( $this, 'register_widgets' ) );
-		/**
-		 * WordPress Shortcodes
-		 */
-		add_shortcode( 'mapa-polski', array( $this, 'shortcode' ) );
-		add_shortcode( 'interactive-polish-map', array( $this, 'shortcode' ) );
-		/**
-		 * iWorks Rate Class
-		 */
-		add_filter( 'iworks_rate_notice_logo_style', array( $this, 'filter_plugin_logo' ), 10, 2 );
-		add_filter( 'iworks_rate_settings_page_url_' . 'interactive-polish-map', array( $this, 'filter_get_setting_page_url' ) );
-		/**
-		 * iWorks Interactive Polish Map
-		 */
-		add_filter( 'iworks_interactive_polish_map_menu_legacy', array( $this, 'convert_legacy_menu_value' ) );
 	}
 
 	/**
@@ -188,6 +210,24 @@ class iworks_interactive_polish_map extends iworks {
 	public function register_widgets() {
 		require_once dirname( __FILE__ ) . '/interactive-polish-map/class-interactive-polish-map-widget.php';
 		register_widget( 'InteractivePolishMapWidget' );
+	}
+
+	/**
+	 * Register plugin to iWorks Rate Helper.
+	 *
+	 * Includes the rate library only when it is not already loaded by
+	 * another iWorks plugin, then fires the registration action.
+	 */
+	public function action_init_register_iworks_rate() {
+		if ( ! class_exists( 'iworks_rate' ) ) {
+			include_once dirname( __FILE__ ) . '/rate/rate.php';
+		}
+		do_action(
+			'iworks-register-plugin',
+			plugin_basename( dirname( dirname( __FILE__ ) ) . '/interactive-polish-map.php' ),
+			__( 'Interactive Polish Map', 'interactive-polish-map' ),
+			'interactive-polish-map'
+		);
 	}
 
 	/**

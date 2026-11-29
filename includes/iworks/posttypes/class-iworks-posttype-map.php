@@ -37,6 +37,16 @@ class iworks_posttype_map extends iworks_posttypes {
 	protected $post_type_name = 'iworks_map';
 
 	/**
+	 * Registry of instantiated post type objects, keyed by post type name.
+	 *
+	 * Redeclared here so the property exists even when an older copy of
+	 * the base class (without it) wins the global class race.
+	 *
+	 * @var array $post_type_objects
+	 */
+	protected $post_type_objects = array();
+
+	/**
 	 * Countries cache.
 	 *
 	 * @var array $countries
@@ -44,13 +54,32 @@ class iworks_posttype_map extends iworks_posttypes {
 	protected $countries = array();
 
 	/**
-	 * Constructor — defines meta fields and admin columns.
+	 * Constructor — registers init setup and admin columns.
 	 *
 	 * @param iworks_options $options Options object.
 	 */
 	public function __construct( $options ) {
 		parent::__construct( $options );
-		$this->fields                                 = array(
+		$this->post_type_objects[ $this->get_name() ] = $this;
+		/**
+		 * fields setup on init (after textdomain is loadable)
+		 */
+		add_action( 'init', array( $this, 'action_init_setup' ), 0 );
+		/**
+		 * change default columns
+		 */
+		add_filter( "manage_{$this->get_name()}_posts_columns", array( $this, 'add_columns' ) );
+		add_action( 'manage_posts_custom_column', array( $this, 'custom_columns' ), 10, 2 );
+	}
+
+	/**
+	 * Init setup — define the meta fields.
+	 *
+	 * Runs on init so the field labels are translated after the
+	 * textdomain can be loaded.
+	 */
+	public function action_init_setup() {
+		$this->fields = array(
 			'event_data' => array(
 				'date_start' => array(
 					'type'  => 'date',
@@ -58,16 +87,10 @@ class iworks_posttype_map extends iworks_posttypes {
 				),
 				'date_end'   => array(
 					'type'  => 'date',
-					'label' => __( 'Date start', 'interactive-polish-map' ),
+					'label' => __( 'Date end', 'interactive-polish-map' ),
 				),
 			),
 		);
-		$this->post_type_objects[ $this->get_name() ] = $this;
-		/**
-		 * change default columns
-		 */
-		add_filter( "manage_{$this->get_name()}_posts_columns", array( $this, 'add_columns' ) );
-		add_action( 'manage_posts_custom_column', array( $this, 'custom_columns' ), 10, 2 );
 	}
 
 	/**

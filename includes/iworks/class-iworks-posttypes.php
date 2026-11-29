@@ -48,6 +48,13 @@ abstract class iworks_posttypes {
 	protected $types;
 
 	/**
+	 * Registry of instantiated post type objects, keyed by post type name.
+	 *
+	 * @var array $post_type_objects
+	 */
+	protected $post_type_objects = array();
+
+	/**
 	 * Options object.
 	 *
 	 * @var iworks_options $options

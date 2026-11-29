@@ -30,6 +30,7 @@ import {
 import { prettierFile } from "./tools.mjs";
 import { makeZip } from "./makeZip.mjs";
 import { makePot } from "./makePot.mjs";
+import { pluginCheck } from "./pluginCheck.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -86,7 +87,10 @@ function dev() {
 	const exitAfterMs = Bun.env.DEV_EXIT_AFTER_MS || "";
 	if (exitAfterMs) {
 		setTimeout(() => {
-			log(`dev — exiting after ${exitAfterMs} ms (DEV_EXIT_AFTER_MS)`, "i");
+			log(
+				`dev — exiting after ${exitAfterMs} ms (DEV_EXIT_AFTER_MS)`,
+				"i",
+			);
 			process.exit(0);
 		}, Number(exitAfterMs));
 	}
@@ -158,7 +162,12 @@ async function updateLibraries() {
 			continue;
 		}
 		log(`update-libs — updating ${label} (${path})`, "i");
-		const result = await spawnAsync("git", ["-C", path, "pull"], label, false);
+		const result = await spawnAsync(
+			"git",
+			["-C", path, "pull"],
+			label,
+			false,
+		);
 		if (result.stdout.trim()) {
 			console.log(result.stdout.trim());
 		}
@@ -190,6 +199,9 @@ const modes = {
 	"build:github": () => build("github"),
 	"make-pot": () => executionTime("make-pot", () => makePot(false)),
 	"update-libs": () => updateLibraries(),
+	"plugin-check": async () => {
+		await pluginCheck(config.name, config.version);
+	},
 };
 
 if (!modes[mode]) {

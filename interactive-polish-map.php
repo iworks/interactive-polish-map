@@ -60,10 +60,13 @@ if ( ! class_exists( 'iworks_interactive_polish_map' ) ) {
 if ( ! class_exists( 'iworks_posttype_map' ) ) {
 	require_once $includes . '/iworks/posttypes/class-iworks-posttype-map.php';
 }
+
+
 /**
  * configuration
  */
 require_once $base . '/etc/options.php';
+return;
 /**
  * require: IworksOptions Class
  */
@@ -71,16 +74,10 @@ if ( ! class_exists( 'iworks_options' ) ) {
 	require_once $includes . '/iworks/options/options.php';
 }
 /**
- * i18n
- */
-load_plugin_textdomain( 'interactive-polish-map', false, plugin_basename( $base ) . '/languages' );
-
-/**
  * load options
  */
 
 global $iworks_interactive_polish_map_options;
-$iworks_interactive_polish_map_options = iworks_interactive_polish_map_get_options_object();
 
 /**
  * run plugin core
@@ -116,7 +113,7 @@ function iworks_interactive_polish_map_options_init() {
  * Plugin activation — register default options.
  */
 function iworks_interactive_polish_map_activate() {
-	$iworks_interactive_polish_map_options = new iworks_options();
+	$iworks_interactive_polish_map_options = iworks_interactive_polish_map_get_options_object();
 	$iworks_interactive_polish_map_options->set_option_function_name( 'iworks_interactive_polish_map_options' );
 	$iworks_interactive_polish_map_options->set_option_prefix( 'ipm_' );
 	$iworks_interactive_polish_map_options->activate();
@@ -126,7 +123,7 @@ function iworks_interactive_polish_map_activate() {
  * Plugin deactivation — clean up scheduled tasks.
  */
 function iworks_interactive_polish_map_deactivate() {
-	global $iworks_interactive_polish_map_options;
+	$iworks_interactive_polish_map_options = iworks_interactive_polish_map_get_options_object();
 	$iworks_interactive_polish_map_options->deactivate();
 }
 
@@ -135,14 +132,4 @@ function iworks_interactive_polish_map_deactivate() {
  */
 register_activation_hook( __FILE__, 'iworks_interactive_polish_map_activate' );
 register_deactivation_hook( __FILE__, 'iworks_interactive_polish_map_deactivate' );
-/**
- * Ask for vote
- */
-include_once $includes . '/iworks/rate/rate.php';
-do_action(
-	'iworks-register-plugin',
-	plugin_basename( __FILE__ ),
-	__( 'Interactive Polish Map', 'interactive-polish-map' ),
-	'interactive-polish-map'
-);
 

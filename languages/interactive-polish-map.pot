@@ -9,15 +9,15 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T16:02:12+00:00\n"
+"POT-Creation-Date: 2026-11-29T17:32:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: interactive-polish-map\n"
 
 #. Plugin Name of the plugin
 #: interactive-polish-map.php
-#: includes/iworks/interactive-polish-map/class-interactive-polish-map-widget.php:10
-#: interactive-polish-map.php:121
+#: includes/iworks/class-interactive-polish-map.php:228
+#: includes/iworks/interactive-polish-map/class-interactive-polish-map-widget.php:30
 #: snippets/widget_map.php:9
 msgid "Interactive Polish Map"
 msgstr ""
@@ -42,330 +42,333 @@ msgstr ""
 msgid "http://iworks.pl/"
 msgstr ""
 
-#: etc/options.php:11
+#: etc/options.php:24
 msgid "Default maps appearance"
 msgstr ""
 
-#: etc/options.php:12
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:62
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:67
+#: etc/options.php:25
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:103
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:108
 msgid "Maps"
 msgstr ""
 
-#: etc/options.php:26
+#: etc/options.php:39
 msgid "Map Size"
 msgstr ""
 
-#: etc/options.php:27
+#: etc/options.php:40
 msgid "px"
 msgstr ""
 
-#: etc/options.php:36
+#: etc/options.php:49
 msgid "Districts List Position"
 msgstr ""
 
-#: etc/options.php:39
+#: etc/options.php:52
 #: assets/blocks/map/editor.js:64
 msgid "Hidden"
 msgstr ""
 
-#: etc/options.php:40
+#: etc/options.php:53
 #: assets/blocks/map/editor.js:67
 msgid "On left"
 msgstr ""
 
-#: etc/options.php:41
+#: etc/options.php:54
 #: assets/blocks/map/editor.js:70
 msgid "On right"
 msgstr ""
 
-#: etc/options.php:42
+#: etc/options.php:55
 #: assets/blocks/map/editor.js:73
 msgid "Before"
 msgstr ""
 
-#: etc/options.php:43
+#: etc/options.php:56
 #: assets/blocks/map/editor.js:76
 msgid "After"
 msgstr ""
 
-#: etc/options.php:44
+#: etc/options.php:57
 #: assets/blocks/map/editor.js:79
 msgid "After two columns"
 msgstr ""
 
-#: etc/options.php:45
+#: etc/options.php:58
 #: assets/blocks/map/editor.js:82
 msgid "After three columns"
 msgstr ""
 
-#: etc/options.php:52
+#: etc/options.php:65
 msgid "Color Style"
 msgstr ""
 
-#: etc/options.php:55
+#: etc/options.php:68
 msgid "Default"
 msgstr ""
 
-#: etc/options.php:56
+#: etc/options.php:69
 msgid "My own"
 msgstr ""
 
-#: etc/options.php:57
+#: etc/options.php:70
 msgid "Auto Adjust"
 msgstr ""
 
-#: etc/options.php:65
+#: etc/options.php:78
 msgid "Foreground color"
 msgstr ""
 
-#: etc/options.php:74
+#: etc/options.php:87
 msgid "Border Color"
 msgstr ""
 
-#: etc/options.php:82
-#: etc/options.php:124
+#: etc/options.php:95
+#: etc/options.php:142
 msgid "We are waiting for your message"
 msgstr ""
 
-#: etc/options.php:88
+#: etc/options.php:101
 msgid "I love what I do!"
 msgstr ""
 
-#: etc/options.php:126
+#: etc/options.php:144
 msgctxt "link to support forum on WordPress.org"
 msgid "https://wordpress.org/support/plugin/interactive-polish-map/"
 msgstr ""
 
-#: etc/options.php:126
+#: etc/options.php:144
 msgid "WordPress Help Forum"
 msgstr ""
 
-#: etc/options.php:138
+#: etc/options.php:161
 msgid "Below are some links to help spread this plugin to other users"
 msgstr ""
 
-#: etc/options.php:140
+#: etc/options.php:163
 msgid "Give it a five stars on WordPress.org"
 msgstr ""
 
-#: etc/options.php:141
+#: etc/options.php:164
 msgctxt "plugin home page on WordPress.org"
 msgid "https://wordpress.org/plugins/interactive-polish-map/"
 msgstr ""
 
-#: etc/options.php:141
+#: etc/options.php:164
 msgid "Link to it so others can easily find it"
 msgstr ""
 
-#: includes/iworks/class-interactive-polish-map.php:86
+#: includes/iworks/class-interactive-polish-map.php:181
 msgid "Lower-Silesia"
 msgstr ""
 
-#: includes/iworks/class-interactive-polish-map.php:87
+#: includes/iworks/class-interactive-polish-map.php:182
 msgid "Kuyavia-Pomerania"
 msgstr ""
 
-#: includes/iworks/class-interactive-polish-map.php:88
+#: includes/iworks/class-interactive-polish-map.php:183
 msgid "Lublin"
 msgstr ""
 
-#: includes/iworks/class-interactive-polish-map.php:89
+#: includes/iworks/class-interactive-polish-map.php:184
 msgid "Lubusz"
 msgstr ""
 
-#: includes/iworks/class-interactive-polish-map.php:90
+#: includes/iworks/class-interactive-polish-map.php:185
 msgid "Lodzkie"
 msgstr ""
 
-#: includes/iworks/class-interactive-polish-map.php:91
+#: includes/iworks/class-interactive-polish-map.php:186
 msgid "Lesser-Poland"
 msgstr ""
 
-#: includes/iworks/class-interactive-polish-map.php:92
+#: includes/iworks/class-interactive-polish-map.php:187
 msgid "Masovia"
 msgstr ""
 
-#: includes/iworks/class-interactive-polish-map.php:93
+#: includes/iworks/class-interactive-polish-map.php:188
 msgid "Opole"
 msgstr ""
 
-#: includes/iworks/class-interactive-polish-map.php:94
+#: includes/iworks/class-interactive-polish-map.php:189
 msgid "Subcarpathia"
 msgstr ""
 
-#: includes/iworks/class-interactive-polish-map.php:95
+#: includes/iworks/class-interactive-polish-map.php:190
 msgid "Podlaskie"
 msgstr ""
 
-#: includes/iworks/class-interactive-polish-map.php:96
+#: includes/iworks/class-interactive-polish-map.php:191
 msgid "Pomerania"
 msgstr ""
 
-#: includes/iworks/class-interactive-polish-map.php:97
+#: includes/iworks/class-interactive-polish-map.php:192
 msgid "Swietokrzyskie"
 msgstr ""
 
-#: includes/iworks/class-interactive-polish-map.php:98
+#: includes/iworks/class-interactive-polish-map.php:193
 msgid "Silesia"
 msgstr ""
 
-#: includes/iworks/class-interactive-polish-map.php:99
+#: includes/iworks/class-interactive-polish-map.php:194
 msgid "Warmia-Masuria"
 msgstr ""
 
-#: includes/iworks/class-interactive-polish-map.php:100
+#: includes/iworks/class-interactive-polish-map.php:195
 msgid "Greater-Poland"
 msgstr ""
 
-#: includes/iworks/class-interactive-polish-map.php:101
+#: includes/iworks/class-interactive-polish-map.php:196
 msgid "West-Pomerania"
 msgstr ""
 
-#: includes/iworks/class-interactive-polish-map.php:517
+#: includes/iworks/class-interactive-polish-map.php:660
 msgid "There is legacy configuration, which can be imported in new format."
 msgstr ""
 
-#: includes/iworks/class-interactive-polish-map.php:529
+#: includes/iworks/class-interactive-polish-map.php:672
 msgid "Import"
 msgstr ""
 
-#: includes/iworks/interactive-polish-map/class-interactive-polish-map-widget.php:12
+#: includes/iworks/interactive-polish-map/class-interactive-polish-map-widget.php:32
 #: snippets/widget_map.php:11
 msgid "Widget is used to place interactive polish map."
 msgstr ""
 
-#: includes/iworks/interactive-polish-map/class-interactive-polish-map-widget.php:69
+#: includes/iworks/interactive-polish-map/class-interactive-polish-map-widget.php:105
 #: snippets/widget_map.php:103
 msgid "Map width"
 msgstr ""
 
-#: includes/iworks/interactive-polish-map/class-interactive-polish-map-widget.php:95
+#: includes/iworks/interactive-polish-map/class-interactive-polish-map-widget.php:131
 #: snippets/widget_map.php:130
 msgid "Display list"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:42
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:46
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:86
 msgid "Date start"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:60
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:90
+msgid "Date end"
+msgstr ""
+
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:101
 msgctxt "Map General Name"
 msgid "Maps"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:61
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:102
 msgctxt "Map Singular Name"
 msgid "Map"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:63
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:89
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:104
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:130
 msgid "Map"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:64
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:105
 msgid "Map Archives"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:65
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:106
 msgid "Map Attributes"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:66
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:107
 msgid "Parent Map:"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:68
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:109
 msgid "Add New Map"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:69
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:110
 msgid "Add New"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:70
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:111
 msgid "New Map"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:71
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:112
 msgid "Edit Map"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:72
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:113
 msgid "Update Map"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:73
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:114
 msgid "View Map"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:74
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:115
 msgid "View Maps"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:75
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:116
 msgid "Search Map"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:76
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:117
 msgid "Not found"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:77
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:118
 msgid "Not found in Trash"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:78
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:119
 msgid "Featured Image"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:79
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:120
 msgid "Set featured image"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:80
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:121
 msgid "Remove featured image"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:81
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:122
 msgid "Use as featured image"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:82
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:123
 msgid "Insert into contractor"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:83
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:124
 msgid "Uploaded to this contractor"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:84
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:125
 msgid "Maps list"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:85
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:126
 msgid "Maps list navigation"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:86
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:127
 msgid "Filter contractors list"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:90
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:131
 msgid "Map Description"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:112
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:158
 msgid "Map Data"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:191
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:254
 msgid "Date Start"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:192
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:255
 msgid "Date End"
 msgstr ""
 
