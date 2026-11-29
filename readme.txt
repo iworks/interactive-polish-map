@@ -56,6 +56,7 @@ There are 3 ways to install this plugin:
 == Changelog ==
 
 = 2.1.0 - 2026-xx-xx =
+* The build process has been migrated from Grunt to Bun (`bun run build`).
 * SECURITY: Added nonce and capability checks (`edit_post`) when saving Map meta fields.
 * SECURITY: Meta values are sanitized on save (dates stored as integers, strings via `sanitize_text_field()`).
 * SECURITY: Meta values are escaped in the admin list table (`esc_html()`).

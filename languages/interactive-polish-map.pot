@@ -1,29 +1,46 @@
-# Copyright (C) 2024 Marcin Pietrzak
+# Copyright (C) 2026 Marcin Pietrzak
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
 "Project-Id-Version: Interactive Polish Map PLUGIN_VERSION\n"
-"Report-Msgid-Bugs-To: "
-"https://wordpress.org/support/plugin/interactive-polish-map\n"
-"POT-Creation-Date: 2024-03-13 09:36:09+00:00\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2024-MO-DA HO:MI+ZONE\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/interactive-polish-map\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: en\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Poedit-Country: United States\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: "
-"__;_e;_x:1,2c;_ex:1,2c;_n:1,2;_nx:1,2,4c;_n_noop:1,2;_nx_noop:1,2,3c;esc_"
-"attr__;esc_html__;esc_attr_e;esc_html_e;esc_attr_x:1,2c;esc_html_x:1,2c;\n"
-"X-Poedit-Basepath: ../\n"
-"X-Poedit-SearchPath-0: .\n"
-"X-Poedit-Bookmarks: \n"
-"X-Textdomain-Support: yes\n"
-"X-Generator: grunt-wp-i18n 1.0.3\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-29T16:02:12+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: interactive-polish-map\n"
+
+#. Plugin Name of the plugin
+#: interactive-polish-map.php
+#: includes/iworks/interactive-polish-map/class-interactive-polish-map-widget.php:10
+#: interactive-polish-map.php:121
+#: snippets/widget_map.php:9
+msgid "Interactive Polish Map"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: interactive-polish-map.php
+msgid "http://iworks.pl/interactive-polish-map/"
+msgstr ""
+
+#. Description of the plugin
+#: interactive-polish-map.php
+msgid "PLUGIN_DESCRIPTION"
+msgstr ""
+
+#. Author of the plugin
+#: interactive-polish-map.php
+msgid "Marcin Pietrzak"
+msgstr ""
+
+#. Author URI of the plugin
+#: interactive-polish-map.php
+msgid "http://iworks.pl/"
+msgstr ""
 
 #: etc/options.php:11
 msgid "Default maps appearance"
@@ -48,30 +65,37 @@ msgid "Districts List Position"
 msgstr ""
 
 #: etc/options.php:39
+#: assets/blocks/map/editor.js:64
 msgid "Hidden"
 msgstr ""
 
 #: etc/options.php:40
+#: assets/blocks/map/editor.js:67
 msgid "On left"
 msgstr ""
 
 #: etc/options.php:41
+#: assets/blocks/map/editor.js:70
 msgid "On right"
 msgstr ""
 
 #: etc/options.php:42
+#: assets/blocks/map/editor.js:73
 msgid "Before"
 msgstr ""
 
 #: etc/options.php:43
+#: assets/blocks/map/editor.js:76
 msgid "After"
 msgstr ""
 
 #: etc/options.php:44
+#: assets/blocks/map/editor.js:79
 msgid "After two columns"
 msgstr ""
 
 #: etc/options.php:45
+#: assets/blocks/map/editor.js:82
 msgid "After three columns"
 msgstr ""
 
@@ -99,12 +123,18 @@ msgstr ""
 msgid "Border Color"
 msgstr ""
 
-#: etc/options.php:82 etc/options.php:124
+#: etc/options.php:82
+#: etc/options.php:124
 msgid "We are waiting for your message"
 msgstr ""
 
 #: etc/options.php:88
 msgid "I love what I do!"
+msgstr ""
+
+#: etc/options.php:126
+msgctxt "link to support forum on WordPress.org"
+msgid "https://wordpress.org/support/plugin/interactive-polish-map/"
 msgstr ""
 
 #: etc/options.php:126
@@ -117,6 +147,11 @@ msgstr ""
 
 #: etc/options.php:140
 msgid "Give it a five stars on WordPress.org"
+msgstr ""
+
+#: etc/options.php:141
+msgctxt "plugin home page on WordPress.org"
+msgid "https://wordpress.org/plugins/interactive-polish-map/"
 msgstr ""
 
 #: etc/options.php:141
@@ -195,74 +230,34 @@ msgstr ""
 msgid "Import"
 msgstr ""
 
-#. Plugin Name of the plugin/theme
-msgid "Interactive Polish Map"
-msgstr ""
-
 #: includes/iworks/interactive-polish-map/class-interactive-polish-map-widget.php:12
+#: snippets/widget_map.php:11
 msgid "Widget is used to place interactive polish map."
 msgstr ""
 
-#: includes/iworks/interactive-polish-map/class-interactive-polish-map-widget.php:67
-msgid "Title:"
-msgstr ""
-
-#: includes/iworks/interactive-polish-map/class-interactive-polish-map-widget.php:82
+#: includes/iworks/interactive-polish-map/class-interactive-polish-map-widget.php:69
+#: snippets/widget_map.php:103
 msgid "Map width"
 msgstr ""
 
-#: includes/iworks/interactive-polish-map/class-interactive-polish-map-widget.php:108
+#: includes/iworks/interactive-polish-map/class-interactive-polish-map-widget.php:95
+#: snippets/widget_map.php:130
 msgid "Display list"
-msgstr ""
-
-#: includes/iworks/options/options.php:258
-msgid "An error occurred while getting the configuration."
-msgstr ""
-
-#: includes/iworks/options/options.php:769
-#: includes/iworks/options/options.php:1802
-msgid "Select Image"
-msgstr ""
-
-#: includes/iworks/options/options.php:774
-msgid "Delete image"
-msgstr ""
-
-#: includes/iworks/options/options.php:862
-msgid "Save Changes"
-msgstr ""
-
-#: includes/iworks/options/options.php:1696
-msgid "Country"
-msgstr ""
-
-#: includes/iworks/options/options.php:1697
-msgid "City"
-msgstr ""
-
-#: includes/iworks/options/options.php:1698
-msgid "Street"
-msgstr ""
-
-#: includes/iworks/options/options.php:1699
-msgid "ZIP code"
-msgstr ""
-
-#: includes/iworks/options/options.php:1855
-msgid "OFF"
-msgstr ""
-
-#: includes/iworks/options/options.php:1856
-msgid "ON"
-msgstr ""
-
-#: includes/iworks/options/options.php:1921
-msgid "Failed Security Check"
 msgstr ""
 
 #: includes/iworks/posttypes/class-iworks-posttype-map.php:42
 #: includes/iworks/posttypes/class-iworks-posttype-map.php:46
 msgid "Date start"
+msgstr ""
+
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:60
+msgctxt "Map General Name"
+msgid "Maps"
+msgstr ""
+
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:61
+msgctxt "Map Singular Name"
+msgid "Map"
 msgstr ""
 
 #: includes/iworks/posttypes/class-iworks-posttype-map.php:63
@@ -366,161 +361,28 @@ msgstr ""
 msgid "Map Data"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:154
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:191
 msgid "Date Start"
 msgstr ""
 
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:155
+#: includes/iworks/posttypes/class-iworks-posttype-map.php:192
 msgid "Date End"
 msgstr ""
 
-#: includes/iworks/rate/rate.php:133
-msgid "Settings"
+#: assets/blocks/map/editor.js:50
+msgid "Map Width"
 msgstr ""
 
-#: includes/iworks/rate/rate.php:147
-#: includes/iworks/rate/templates/thanks.php:39
-msgid "Provide us a coffee"
+#: assets/blocks/map/editor.js:60
+msgid "Choose Districts List Position"
 msgstr ""
 
-#: includes/iworks/rate/rate.php:547
-msgid "OpenGraph"
-msgstr ""
-
-#: includes/iworks/rate/rate.php:563
-msgid "OG — Better Share on Social Media"
-msgstr ""
-
-#: includes/iworks/rate/rate.php:564
-msgid "https://wordpress.org/plugins/og/"
-msgstr ""
-
-#: includes/iworks/rate/templates/plugins/og.php:6
-msgid "Would you like to boost your website sharing abilities?"
-msgstr ""
-
-#: includes/iworks/rate/templates/plugins/og.php:13
-#. translators: %s is a plugin name with url
-msgid "Don't wait, install plugin %s!"
-msgstr ""
-
-#: includes/iworks/rate/templates/plugins/og.php:24
-#. translators: %s is a plugin wp home name, %s plugin name
-msgid "Install"
-msgstr ""
-
-#: includes/iworks/rate/templates/thanks.php:23
-#. translators: %s is a plugin name wrapped by strong html tag
-msgid "Thank you for using our plugin %s!"
-msgstr ""
-
-#: includes/iworks/rate/templates/thanks.php:31
-#. translators: %1$s: open anchor tag, %2$s: close anchor tag
-msgid ""
-"Please let us know what you think about our plugin. It is important that we "
-"can develop this tool. Thank you for all the ratings, reviews and donates. "
-"If you have a technical problem, please before you add a review %1$scheck "
-"our FAQ%2$s or contact us if you did not find help there. We will try to "
-"help you!"
-msgstr ""
-
-#: includes/iworks/rate/templates/thanks.php:35
-#: includes/iworks/rate/templates/widgets/support.php:24
-msgid "Get help"
-msgstr ""
-
-#: includes/iworks/rate/templates/thanks.php:37
-#: includes/iworks/rate/templates/widgets/support.php:34
-msgid "Add review"
-msgstr ""
-
-#: includes/iworks/rate/templates/thanks.php:41
-msgid "I added review, do not show again"
-msgstr ""
-
-#: includes/iworks/rate/templates/widgets/donate.php:2
-msgid ""
-"However, working on plugins and technical support requires many hours of "
-"work. If you want to appreciate it, you can provide me a coffee."
-msgstr ""
-
-#: includes/iworks/rate/templates/widgets/donate.php:3
-msgid ""
-"If every plugin user did it, I could devote myself fully to working on this "
-"plugin. Thanks everyone!"
-msgstr ""
-
-#: includes/iworks/rate/templates/widgets/donate.php:4
-msgid "Provide me a coffee"
-msgstr ""
-
-#: includes/iworks/rate/templates/widgets/support.php:5
-msgid ""
-"Do you have a technical problem? Please contact us. We will be happy to "
-"help you. Or maybe you have an idea for a new feature? Please let us know "
-"about it by filling the support form. We will try to add it!"
-msgstr ""
-
-#: includes/iworks/rate/templates/widgets/support.php:14
-#. translators: %1$s: open anchor tag, %2$s: close anchor tag, %3$s: open
-#. anchor tag, %4$s: close anchor tag
-msgid ""
-"Please %1$scheck our FAQ%2$s before adding a thread with technical problem. "
-"If you do not find help there, %3$scheck support forum%4$s for similar "
-"problems."
-msgstr ""
-
-#: includes/iworks/rate/templates/widgets/support.php:29
-msgid ""
-"Do you like our plugin? Could you rate him? Please let us know what you "
-"think about our plugin. It is important that we can develop this tool. "
-"Thank you for all the ratings, reviews and donates."
-msgstr ""
-
-#. Plugin URI of the plugin/theme
-msgid "http://iworks.pl/interactive-polish-map/"
-msgstr ""
-
-#. Description of the plugin/theme
-msgid "PLUGIN_DESCRIPTION"
-msgstr ""
-
-#. Author of the plugin/theme
-msgid "Marcin Pietrzak"
-msgstr ""
-
-#. Author URI of the plugin/theme
-msgid "http://iworks.pl/"
-msgstr ""
-
-#: etc/options.php:126
-msgctxt "link to support forum on WordPress.org"
-msgid "https://wordpress.org/support/plugin/interactive-polish-map/"
-msgstr ""
-
-#: etc/options.php:141
-msgctxt "plugin home page on WordPress.org"
-msgid "https://wordpress.org/plugins/interactive-polish-map/"
-msgstr ""
-
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:60
-msgctxt "Map General Name"
-msgid "Maps"
-msgstr ""
-
-#: includes/iworks/posttypes/class-iworks-posttype-map.php:61
-msgctxt "Map Singular Name"
+#: assets/blocks/map/block.json
+msgctxt "block title"
 msgid "Map"
 msgstr ""
 
-#: includes/iworks/rate/rate.php:459
-#. translators: %s: plugin slug
-msgctxt "plugins home"
-msgid "https://wordpress.org/plugins/%s"
-msgstr ""
-
-#: includes/iworks/rate/rate.php:466
-#. translators: %s: plugin slug
-msgctxt "plugins support home"
-msgid "https://wordpress.org/support/plugin/%s"
+#: assets/blocks/map/block.json
+msgctxt "block description"
+msgid "Display interactive map of Poland."
 msgstr ""

@@ -1,5 +1,7 @@
 node_modules
 .sass-cache
 package-lock.json
+bun.lock
+bun.lockb
 release
 languages/*~

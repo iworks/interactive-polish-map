@@ -1,5 +1,5 @@
 .interactive-polish-map-map path:hover {
-  opacity: .8;
+  opacity: 0.8;
 }
 @media screen and (min-width: 768px) {
   .interactive-polish-map-left, .interactive-polish-map-right {
@@ -36,7 +36,6 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
-
 .interactive-polish-map ul {
   margin: 0;
   outline: 0;
