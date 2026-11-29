@@ -146,7 +146,6 @@ export function copyRules(flavor) {
         { glob: "vendor/**", include: false },
         { glob: "composer.json", include: false },
         { glob: "composer.lock", include: false },
-        { glob: "plugin-check.log", include: false },
         { glob: "**/node_modules/**", include: false },
         { glob: "**/package.json", include: false },
         { glob: "package-lock.json", include: false },
