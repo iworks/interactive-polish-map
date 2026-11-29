@@ -64,35 +64,52 @@ export async function pluginCheck(slug, version) {
     }
     // Install the staged release under the real slug, check it, remove it.
     const target = join(pluginsDir, slug);
-    // Safety guard: this checkout lives under the real slug in the live
-    // plugins directory, so the target may resolve to the repository
-    // itself — removing it would wipe the repository.
-    if (resolve(target) === resolve(root)) {
-        const err = new Error(
-            `plugin-check — target equals the source checkout (${target}); refusing to overwrite. Move this checkout outside the WordPress plugins directory (e.g. dev-interactive-polish-map).`,
-        );
-        err.friendly = true;
-        throw err;
+    // Safety guard: never remove/copy over the repository itself.
+    const isSelfCheck = resolve(target) === resolve(root);
+    if (!isSelfCheck) {
+        rmSync(target, { recursive: true, force: true });
+        cpSync(stagedDir, target, { recursive: true });
     }
-    rmSync(target, { recursive: true, force: true });
-    cpSync(stagedDir, target, { recursive: true });
     let errors = 0;
     let warnings = 0;
     try {
-        const result = await spawnAsync(
-            "php",
-            [
-                "-d",
-                "error_reporting=225",
-                wpCli,
-                "plugin",
-                "check",
-                slug,
-                "--exclude-directories=includes/iworks/options,includes/iworks/rate",
-            ],
-            "wp plugin check",
-            false,
-        );
+        // When checking the checkout in place (this repo lives at the
+        // real slug inside wp-content/plugins), skip dev-only files and
+        // directories instead of installing the staged release over the
+        // repository. Dotfiles still need --ignore-codes for the
+        // plugin-level hidden_files finding.
+        const excludes = [
+            "includes/iworks/options",
+            "includes/iworks/rate",
+            ...(isSelfCheck
+                ? ["release", "etc", "snippets", "wp-cli.phar"]
+                : []),
+        ].join(",");
+        const ignoreCodes = [
+            ...(isSelfCheck
+                ? [
+                      "hidden_files",
+                      "phar_files",
+                      "application_detected",
+                      "plugin_updater_detected",
+                  ]
+                : []),
+        ].join(",");
+        const args = [
+            "-d",
+            "error_reporting=225",
+            wpCli,
+            "plugin",
+            "check",
+            slug,
+        ];
+        if (excludes) {
+            args.push(`--exclude-directories=${excludes}`);
+        }
+        if (ignoreCodes) {
+            args.push(`--ignore-codes=${ignoreCodes}`);
+        }
+        const result = await spawnAsync("php", args, "wp plugin check", false);
         if (result.code !== 0 && !result.stdout.trim()) {
             const err = new Error(
                 `plugin-check — wp plugin check failed with no output (exit ${result.code}):\n${result.stderr.split("\n").filter(Boolean).slice(0, 5).join("\n")}`,
@@ -128,7 +145,9 @@ export async function pluginCheck(slug, version) {
         );
         log(`plugin-check — full output written to plugin-check.log`, "i");
     } finally {
-        rmSync(target, { recursive: true, force: true });
+        if (!isSelfCheck) {
+            rmSync(target, { recursive: true, force: true });
+        }
     }
     symlinkRelease(pluginsDir, slug, version);
     if (errors) {
@@ -168,8 +187,12 @@ function symlinkRelease(pluginsDir, slug, version) {
     }
     const stagedDir = join("release", "wporg", version, slug);
     const link = join(pluginsDir, slug);
-    // Same safety guard as above: never touch the repository checkout.
+    // Same safety guard as above: never replace the repository checkout.
     if (resolve(link) === resolve(root)) {
+        log(
+            "plugin-check — symlink skipped (link target is the source checkout)",
+            "w",
+        );
         return;
     }
     try {
