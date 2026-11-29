@@ -66,7 +66,7 @@ if ( ! class_exists( 'iworks_posttype_map' ) ) {
  * configuration
  */
 require_once $base . '/etc/options.php';
-return;
+
 /**
  * require: IworksOptions Class
  */

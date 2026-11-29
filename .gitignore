@@ -1,9 +1,25 @@
+# === Node / Bun artifacts ================================================
 node_modules
 .sass-cache
 package-lock.json
 bun.lock
 bun.lockb
+
+# === Build outputs =======================================================
 release
-languages/*~
-wp-cli.phar
 plugin-check.log
+
+# === Tools (downloaded at install time) ==================================
+wp-cli.phar
+
+# === i18n build artifacts ================================================
+languages/*.mo
+languages/*~
+
+# === OS / editor junk ====================================================
+.DS_Store
+*.tmp
+
+# === Local tooling scratch ===============================================
+.playwright-mcp/
+.opencode/
