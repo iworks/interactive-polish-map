@@ -31,6 +31,16 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
  */
 
+/**
+ * Interactive Polish Map plugin bootstrap.
+ *
+ * Loads the iWorks base classes, the plugin core, the options
+ * configuration and the rate module, and registers activation
+ * / deactivation hooks.
+ *
+ * @package interactive-polish-map
+ */
+
 if ( ! defined( 'WPINC' ) ) {
 	die;
 }
@@ -78,6 +88,11 @@ $iworks_interactive_polish_map_options = iworks_interactive_polish_map_get_optio
 global $iworks_interactive_polish_map;
 $iworks_interactive_polish_map = new iworks_interactive_polish_map();
 
+/**
+ * Return the shared iWorks options object (singleton per request).
+ *
+ * @return iworks_options Options object.
+ */
 function iworks_interactive_polish_map_get_options_object() {
 	global $iworks_interactive_polish_map_options;
 	if ( is_object( $iworks_interactive_polish_map_options ) ) {
@@ -89,11 +104,17 @@ function iworks_interactive_polish_map_get_options_object() {
 	return $iworks_interactive_polish_map_options;
 }
 
+/**
+ * Initialize the options framework (admin_init).
+ */
 function iworks_interactive_polish_map_options_init() {
 	global $iworks_interactive_polish_map_options;
 	$iworks_interactive_polish_map_options->options_init();
 }
 
+/**
+ * Plugin activation — register default options.
+ */
 function iworks_interactive_polish_map_activate() {
 	$iworks_interactive_polish_map_options = new iworks_options();
 	$iworks_interactive_polish_map_options->set_option_function_name( 'iworks_interactive_polish_map_options' );
@@ -101,6 +122,9 @@ function iworks_interactive_polish_map_activate() {
 	$iworks_interactive_polish_map_options->activate();
 }
 
+/**
+ * Plugin deactivation — clean up scheduled tasks.
+ */
 function iworks_interactive_polish_map_deactivate() {
 	global $iworks_interactive_polish_map_options;
 	$iworks_interactive_polish_map_options->deactivate();

@@ -29,13 +29,47 @@ require_once dirname( dirname( __FILE__ ) ) . '/iworks.php';
 
 class iworks_interactive_polish_map extends iworks {
 
+	/**
+	 * Provinces cache.
+	 *
+	 * @var array $provinces Province options group, loaded on demand.
+	 */
 	private $provinces;
-	private $options;
+
+	/**
+	 * Options object.
+	 *
+	 * @var iworks_options $options
+	 */
+	protected $options;
+
+	/**
+	 * Blocks registry.
+	 *
+	 * @var array $blocks
+	 */
 	private $blocks;
+
+	/**
+	 * Capability required to manage the plugin settings.
+	 *
+	 * @var string $capability
+	 */
 	private $capability;
+
+	/**
+	 * Settings page hook suffix.
+	 *
+	 * @var string $settings_page
+	 */
 	private $settings_page;
 
 
+	/**
+	 * Database schema version used for the legacy-options migration check.
+	 *
+	 * @var string $db_version
+	 */
 	private $db_version = '20210819';
 
 
@@ -44,11 +78,23 @@ class iworks_interactive_polish_map extends iworks {
 	 *
 	 * @since 2.0.0
 	 */
+	/**
+	 * Provinces names (English keys -> translated labels).
+	 *
+	 * @var array $provinces_names
+	 */
 	private $provinces_names;
 	/**
 	 * legacy settings, from version less than 2.0.0
 	 *
 	 * @since 2.0.0
+	 */
+	/**
+	 * Legacy settings, from version less than 2.0.0.
+	 *
+	 * Maps English province keys to Polish legacy option names.
+	 *
+	 * @var array $legacy
 	 */
 	private $legacy = array(
 		'lower-silesia'     => 'dolnoslaskie',
@@ -69,6 +115,9 @@ class iworks_interactive_polish_map extends iworks {
 		'west-pomerania'    => 'zachodniopomorskie',
 	);
 
+	/**
+	 * Constructor — registers settings, hooks, shortcodes and filters.
+	 */
 	public function __construct() {
 		parent::__construct();
 		/**
@@ -126,15 +175,30 @@ class iworks_interactive_polish_map extends iworks {
 		add_filter( 'iworks_interactive_polish_map_menu_legacy', array( $this, 'convert_legacy_menu_value' ) );
 	}
 
+	/**
+	 * Register the map post type.
+	 */
 	public function register_post_type() {
 		new iworks_posttype_map( $this->options );
 	}
 
+	/**
+	 * Register the map widget.
+	 */
 	public function register_widgets() {
 		require_once dirname( __FILE__ ) . '/interactive-polish-map/class-interactive-polish-map-widget.php';
 		register_widget( 'InteractivePolishMapWidget' );
 	}
 
+	/**
+	 * Render the map for the [mapa-polski] / [interactive-polish-map] shortcodes.
+	 *
+	 * Builds the SVG map, applies color options, attaches district links
+	 * and (optionally) the province list.
+	 *
+	 * @param array|string $atts Shortcode attributes: id, menu, style.
+	 * @return string|null Rendered map markup or null when the SVG is missing.
+	 */
 	public function shortcode( $atts ) {
 		$args         = shortcode_atts(
 			array(
@@ -258,13 +322,16 @@ class iworks_interactive_polish_map extends iworks {
 		return $content;
 	}
 
+	/**
+	 * Admin init — initialize the options framework.
+	 */
 	public function admin_init() {
 		iworks_interactive_polish_map_options_init();
 		// add_action( 'admin_enqueue_scripts', array( $this, 'admin_enqueue_scripts' ) );
 	}
 
 	/**
-	 * register styles
+	 * Register frontend and block-editor styles and scripts.
 	 *
 	 * @since 2.0.0
 	 */
@@ -305,14 +372,18 @@ class iworks_interactive_polish_map extends iworks {
 
 	}
 
+	/**
+	 * Enqueue the frontend stylesheet on the public side.
+	 */
 	public function enqueue_assets() {
 		wp_enqueue_style( $this->options->get_option_name( 'frontend' ) );
 	}
 
 	/**
-	 * cache provinces codes
+	 * Cache provinces codes.
 	 *
 	 * @since 2.0.0
+	 * @return array Province options group.
 	 */
 	private function get_provinces() {
 		if ( empty( $this->provinces ) ) {
@@ -358,6 +429,12 @@ class iworks_interactive_polish_map extends iworks {
 		return add_query_arg( 'page', 'ipm_index', admin_url( 'themes.php' ) );
 	}
 
+	/**
+	 * Convert a hex color to an RGB channel array.
+	 *
+	 * @param string $color Hex color (#rgb or #rrggbb).
+	 * @return array Array of [r, g, b] decimal values; [0, 0, 0] on failure.
+	 */
 	private function rgb2array( $color ) {
 		$default = array( 0, 0, 0 );
 		$colors  = array();
@@ -374,6 +451,13 @@ class iworks_interactive_polish_map extends iworks {
 		return $default;
 	}
 
+	/**
+	 * Convert a hex color to an rgb()/rgba() CSS string.
+	 *
+	 * @param string     $color   Hex color.
+	 * @param float|bool $opacity Optional opacity 0..1; rgba() when set.
+	 * @return string CSS color string.
+	 */
 	private function hex2rgba( $color, $opacity = false ) {
 		$default = 'rgb(0,0,0)';
 		//Return default if no color provided
@@ -394,6 +478,12 @@ class iworks_interactive_polish_map extends iworks {
 		return $output;
 	}
 
+	/**
+	 * Convert a hex color to an HSL array.
+	 *
+	 * @param string $color Hex color.
+	 * @return array Array of [hue 0-360, saturation %, lightness %].
+	 */
 	public function hex2hsl( $color ) {
 		$rgb         = array_map( 'hexdec', $this->rgb2array( $color ) );
 		$color_red   = $rgb[0] / 255;
@@ -428,7 +518,10 @@ class iworks_interactive_polish_map extends iworks {
 	}
 
 	/**
-	 * Legacy menu position
+	 * Convert a legacy (pre-2.0) menu position value to the current one.
+	 *
+	 * @param string $position Legacy or current position value.
+	 * @return string Current position value.
 	 */
 	public function convert_legacy_menu_value( $position ) {
 		$legacy = array(
@@ -449,8 +542,8 @@ class iworks_interactive_polish_map extends iworks {
 	 * Registers the `ipm/map` block on server.
 	 */
 	public function register_blocks() {
-		$file   = dirname( $this->base ) . '/assets/blocks/map';
-		$result = register_block_type_from_metadata(
+		$file = dirname( $this->base ) . '/assets/blocks/map';
+		register_block_type_from_metadata(
 			$file,
 			array(
 				'render_callback' => array( $this, 'block_render_map' ),
@@ -485,6 +578,13 @@ class iworks_interactive_polish_map extends iworks {
 		);
 	}
 
+	/**
+	 * Check for the legacy options and run the one-time upgrade routine.
+	 *
+	 * When legacy district URLs exist, an admin import notice is shown;
+	 * otherwise the stored version option is bumped to the current
+	 * schema version.
+	 */
 	public function check_for_upgrade() {
 		$update_option = false;
 		$version       = intval( $this->options->get_option( 'version' ) );
@@ -511,6 +611,9 @@ class iworks_interactive_polish_map extends iworks {
 		}
 	}
 
+	/**
+	 * Show the admin notice offering to import legacy configuration.
+	 */
 	public function admin_notice_import() {
 		?>
 	<div class="notice notice-info">

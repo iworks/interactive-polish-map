@@ -29,10 +29,25 @@ require_once dirname( dirname( __FILE__ ) ) . '/class-iworks-posttypes.php';
 
 class iworks_posttype_map extends iworks_posttypes {
 
+	/**
+	 * Post type slug.
+	 *
+	 * @var string $post_type_name
+	 */
 	protected $post_type_name = 'iworks_map';
 
+	/**
+	 * Countries cache.
+	 *
+	 * @var array $countries
+	 */
 	protected $countries = array();
 
+	/**
+	 * Constructor — defines meta fields and admin columns.
+	 *
+	 * @param iworks_options $options Options object.
+	 */
 	public function __construct( $options ) {
 		parent::__construct( $options );
 		$this->fields                                 = array(
@@ -55,6 +70,9 @@ class iworks_posttype_map extends iworks_posttypes {
 		add_action( 'manage_posts_custom_column', array( $this, 'custom_columns' ), 10, 2 );
 	}
 
+	/**
+	 * Register the map post type.
+	 */
 	public function register() {
 		$labels                               = array(
 			'name'                  => _x( 'Maps', 'Map General Name', 'interactive-polish-map' ),
@@ -108,16 +126,36 @@ class iworks_posttype_map extends iworks_posttypes {
 		$this->types[ $this->post_type_name ] = register_post_type( $this->post_type_name, $args );
 	}
 
+	/**
+	 * Register the Map Data meta box.
+	 *
+	 * @param WP_Post $post Current post object.
+	 */
 	public function register_meta_boxes( $post ) {
 		add_meta_box( 'event-data', __( 'Map Data', 'interactive-polish-map' ), array( $this, 'event_data' ), $this->post_type_name );
 	}
 
+	/**
+	 * Render the Map Data meta box content.
+	 *
+	 * @param WP_Post $post Current post object.
+	 */
 	public function event_data( $post ) {
 		wp_nonce_field( 'ipm_save_meta', 'ipm_meta_nonce' );
 		$this->get_meta_box_content( $post, $this->fields, __FUNCTION__ );
 	}
 
 
+	/**
+	 * Save the Map Data meta fields.
+	 *
+	 * Verifies nonce and capability before delegating to the base
+	 * save routine.
+	 *
+	 * @param int     $post_id Post ID.
+	 * @param WP_Post $post    Post object.
+	 * @param bool    $update  Whether this is an existing post update.
+	 */
 	public function save_post_meta( $post_id, $post, $update ) {
 		/**
 		 * verify intent (nonce) and authorization (capability)
@@ -179,12 +217,14 @@ class iworks_posttype_map extends iworks_posttypes {
 	}
 
 	/**
-	 * change default columns
+	 * Change default list table columns.
+	 *
+	 * Replaces the date column with the event start/end date columns.
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array $columns list of columns.
-	 * @return array $columns list of columns.
+	 * @param array $columns List of columns.
+	 * @return array $columns List of columns.
 	 */
 	public function add_columns( $columns ) {
 		unset( $columns['date'] );

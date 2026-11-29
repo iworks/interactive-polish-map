@@ -1,9 +1,29 @@
 <?php
+/**
+ * Interactive Polish Map widget.
+ *
+ * @package interactive-polish-map
+ */
+
+if ( ! defined( 'WPINC' ) ) {
+	die;
+}
+
+/**
+ * Interactive Polish Map widget — renders the map shortcode in a sidebar.
+ */
 class InteractivePolishMapWidget extends WP_Widget {
 
+	/**
+	 * Options object.
+	 *
+	 * @var iworks_options $options
+	 */
 	private $options;
 
-	/** constructor */
+	/**
+	 * Constructor — registers the widget with WordPress.
+	 */
 	function __construct() {
 		parent::__construct(
 			__CLASS__,
@@ -19,10 +39,15 @@ class InteractivePolishMapWidget extends WP_Widget {
 		$this->options = iworks_interactive_polish_map_get_options_object();
 	}
 
-	/** @see WP_Widget::widget */
+	/**
+	 * Render the widget output.
+	 *
+	 * @param array $args     Widget area arguments (before_widget, title tags...).
+	 * @param array $instance Saved widget settings: title, type, menu.
+	 */
 	function widget( $args, $instance ) {
-		$title   = isset( $instance['title'] ) ? apply_filters( 'widget_title', $instance['title'] ) : '';
-		$content = $args['before_widget'];
+		$title    = isset( $instance['title'] ) ? apply_filters( 'widget_title', $instance['title'] ) : '';
+		$content  = $args['before_widget'];
 		$content .= $args['before_title'] . $title . $args['after_title'];
 		$content .= do_shortcode(
 			sprintf(
@@ -35,6 +60,13 @@ class InteractivePolishMapWidget extends WP_Widget {
 		echo $content; // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts above.
 	}
 
+	/**
+	 * Sanitize widget settings on save.
+	 *
+	 * @param array $new_instance New settings.
+	 * @param array $old_instance Previous settings.
+	 * @return array Sanitized settings.
+	 */
 	public function update( $new_instance, $old_instance ) {
 		$instance = $old_instance;
 		foreach ( array( 'title', 'type', 'menu' ) as $key ) {
@@ -43,7 +75,11 @@ class InteractivePolishMapWidget extends WP_Widget {
 		return $instance;
 	}
 
-	/** @see WP_Widget::form */
+	/**
+	 * Render the widget admin form.
+	 *
+	 * @param array $instance Saved widget settings.
+	 */
 	public function form( $instance ) {
 		/**
 		 * title
@@ -100,4 +136,3 @@ class InteractivePolishMapWidget extends WP_Widget {
 	}
 
 }
-

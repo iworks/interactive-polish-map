@@ -26,25 +26,74 @@ if ( class_exists( 'iworks_posttypes' ) ) {
 	return;
 }
 
+/**
+ * Abstract base class for iWorks post types.
+ *
+ * Registers the post type, provides meta-box field rendering and
+ * the shared save handler.
+ */
 abstract class iworks_posttypes {
+	/**
+	 * Post type slug.
+	 *
+	 * @var string $post_type_name
+	 */
 	protected $post_type_name;
+
+	/**
+	 * Registered post types cache.
+	 *
+	 * @var array $types
+	 */
 	protected $types;
+
+	/**
+	 * Options object.
+	 *
+	 * @var iworks_options $options
+	 */
 	protected $options;
+
+	/**
+	 * Meta fields definition: group => field => config.
+	 *
+	 * @var array $fields
+	 */
 	protected $fields;
+
+	/**
+	 * Plugin base directory.
+	 *
+	 * @var string $base
+	 */
 	protected $base;
+
+	/**
+	 * Plugin root URL.
+	 *
+	 * @var string $root_url
+	 */
 	protected $root_url;
 
 	/**
-	 * Plugin version
+	 * Plugin version.
+	 *
+	 * @var string $version
 	 */
 	protected $version = 'PLUGIN_VERSION.BUILDTIME';
 
 	/**
-	 * Debug
+	 * Debug flag (WP_DEBUG).
+	 *
+	 * @var bool $debug
 	 */
-
 	protected $debug = false;
 
+	/**
+	 * Constructor — registers init and save_post hooks.
+	 *
+	 * @param iworks_options $options Options object.
+	 */
 	protected function __construct( $options ) {
 		$this->options  = $options;
 		$this->base     = dirname( dirname( dirname( __FILE__ ) ) );
@@ -60,8 +109,18 @@ abstract class iworks_posttypes {
 		add_action( 'save_post', array( $this, 'save_post_meta' ), 10, 3 );
 	}
 
+	/**
+	 * Register the post type. Implemented by subclasses.
+	 */
 	abstract public function register();
 
+	/**
+	 * Render the meta box content for a fields group.
+	 *
+	 * @param WP_Post $post   Current post object.
+	 * @param array   $fields Fields definition.
+	 * @param string  $group  Fields group key.
+	 */
 	protected function get_meta_box_content( $post, $fields, $group ) {
 		$content  = '';
 		$basename = $this->options->get_option_name( $group );
@@ -117,9 +176,9 @@ abstract class iworks_posttypes {
 	/**
 	 * Save post metadata when a post is saved.
 	 *
-	 * @param int $post_id The post ID.
-	 * @param post $post The post object.
-	 * @param bool $update Whether this is an existing post being updated or not.
+	 * @param int    $post_id The post ID.
+	 * @param post   $post The post object.
+	 * @param bool   $update Whether this is an existing post being updated or not.
 	 */
 	public function save_post_meta_fields( $post_id, $post, $update, $fields ) {
 		/*
@@ -194,6 +253,7 @@ abstract class iworks_posttypes {
 	 * Return counter of published posts by post type.
 	 *
 	 * @since 1.0.0
+	 * @return int Number of published posts.
 	 */
 	public function count() {
 		if ( empty( $this->post_type_name ) ) {
@@ -209,6 +269,11 @@ abstract class iworks_posttypes {
 		return 0;
 	}
 
+	/**
+	 * Return the post type slug.
+	 *
+	 * @return string Post type slug.
+	 */
 	public function get_name() {
 		return $this->post_type_name;
 	}

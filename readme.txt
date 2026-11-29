@@ -56,6 +56,8 @@ There are 3 ways to install this plugin:
 == Changelog ==
 
 = 2.1.0 - 2026-xx-xx =
+* The [iWorks Options](https://github.com/iworks/wordpress-options-class) module has been updated to 3.1.2.
+* The [iWorks Rate](https://github.com/iworks/iworks-rate) module has been updated to 2.3.2.
 * The build process has been migrated from Grunt to Bun (`bun run build`).
 * SECURITY: Added nonce and capability checks (`edit_post`) when saving Map meta fields.
 * SECURITY: Meta values are sanitized on save (dates stored as integers, strings via `sanitize_text_field()`).

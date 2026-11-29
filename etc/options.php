@@ -1,5 +1,18 @@
 <?php
+/**
+ * Interactive Polish Map — options configuration.
+ *
+ * Defines the plugin settings page structure, fields, sanitizers
+ * and the assistance metaboxes.
+ *
+ * @package interactive-polish-map
+ */
 
+/**
+ * Define the plugin options structure.
+ *
+ * @return array Options definition consumed by the iWorks Options class.
+ */
 function iworks_interactive_polish_map_options() {
 	$options = array();
 	/**
@@ -113,6 +126,11 @@ function iworks_interactive_polish_map_options() {
 	return $options;
 }
 
+/**
+ * Render the "We are waiting for your message" assistance metabox.
+ *
+ * @param object $iworks_interactive_polish_map Plugin instance.
+ */
 function iworks_interactive_polish_map_options_need_assistance( $iworks_interactive_polish_map ) {
 	$content = apply_filters( 'iworks_rate_assistance', '', 'interactive-polish-map' );
 	if ( ! empty( $content ) ) {
@@ -128,6 +146,11 @@ function iworks_interactive_polish_map_options_need_assistance( $iworks_interact
 	<?php
 }
 
+/**
+ * Render the "I love what I do!" metabox.
+ *
+ * @param object $iworks_interactive_polish_map Plugin instance.
+ */
 function iworks_interactive_polish_map_options_loved_this_plugin( $iworks_interactive_polish_map ) {
 	$content = apply_filters( 'iworks_rate_love', '', 'interactive-polish-map' );
 	if ( ! empty( $content ) ) {
