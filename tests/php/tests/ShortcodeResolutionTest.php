@@ -92,9 +92,7 @@ class ShortcodeResolutionTest extends TestCase {
 		return $r->invoke( $this->plugin );
 	}
 
-	/**
-	 * @dataProvider legacyMenuProvider
-	 */
+	#[\PHPUnit\Framework\Attributes\DataProvider( 'legacyMenuProvider' )]
 	public function test_legacy_menu_conversion( $input, $expected ) {
 		$this->assertSame( $expected, $this->plugin->convert_legacy_menu_value( $input ) );
 	}

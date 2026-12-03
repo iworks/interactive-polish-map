@@ -43,9 +43,7 @@ class MapPostTypeTest extends TestCase {
 		$this->assertArrayHasKey( 'border', $fields['settings'] );
 	}
 
-	/**
-	 * @dataProvider districtUrlProvider
-	 */
+	#[\PHPUnit\Framework\Attributes\DataProvider( 'districtUrlProvider' )]
 	public function test_district_url_validation( $input, $expected ) {
 		$this->assertSame( $expected, $this->pt->filter_meta_value( $input, 1, 'ipm_districts_lower-silesia' ) );
 	}
@@ -62,9 +60,7 @@ class MapPostTypeTest extends TestCase {
 		);
 	}
 
-	/**
-	 * @dataProvider settingsValueProvider
-	 */
+	#[\PHPUnit\Framework\Attributes\DataProvider( 'settingsValueProvider' )]
 	public function test_settings_value_validation( $option_name, $input, $expected ) {
 		$this->assertSame( $expected, $this->pt->filter_meta_value( $input, 1, $option_name ) );
 	}
