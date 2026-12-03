@@ -62,14 +62,51 @@ class iworks_posttype_map extends iworks_posttypes {
 		parent::__construct( $options );
 		$this->post_type_objects[ $this->get_name() ] = $this;
 		/**
-		 * fields setup on init (after textdomain is loadable)
+		 * fields setup on init (after textdomain is loadable);
+		 * priority 1 so it runs even when the parent fires at 0
 		 */
-		add_action( 'init', array( $this, 'action_init_setup' ), 0 );
+		add_action( 'init', array( $this, 'action_init_setup' ), 1 );
 		/**
-		 * change default columns
+		 * validate settings meta values on save
+		 */
+		add_filter( 'iworks_build_a_house_meta_value', array( $this, 'filter_meta_value' ), 10, 3 );
+		/**
+		 * shortcode column on the maps list table
 		 */
 		add_filter( "manage_{$this->get_name()}_posts_columns", array( $this, 'add_columns' ) );
 		add_action( 'manage_posts_custom_column', array( $this, 'custom_columns' ), 10, 2 );
+		add_action( "manage_{$this->get_name()}_posts_custom_column", array( $this, 'custom_columns' ), 10, 2 );
+	}
+
+	/**
+	 * Change default list table columns — add the shortcode column.
+	 *
+	 * @param array $columns List of columns.
+	 * @return array List of columns.
+	 */
+	public function add_columns( $columns ) {
+		$columns['ipm_shortcode'] = __( 'Shortcode', 'interactive-polish-map' );
+		return $columns;
+	}
+
+	/**
+	 * Render the shortcode column content.
+	 *
+	 * Shows the shortcode for this map with its post ID, selectable
+	 * with one click.
+	 *
+	 * @param string  $column  Column name.
+	 * @param integer $post_id Current post ID.
+	 */
+	public function custom_columns( $column, $post_id ) {
+		if ( 'ipm_shortcode' !== $column ) {
+			return;
+		}
+		$shortcode = sprintf( '[interactive-polish-map id="%d"]', $post_id );
+		printf(
+			'<input type="text" class="ipm-shortcode-column" readonly value="%s" onclick="this.select()" style="width:100%%" />',
+			esc_attr( $shortcode )
+		);
 	}
 
 	/**
@@ -79,17 +116,103 @@ class iworks_posttype_map extends iworks_posttypes {
 	 * textdomain can be loaded.
 	 */
 	public function action_init_setup() {
-		$this->fields = array(
-			'event_data' => array(
-				'date_start' => array(
-					'type'  => 'date',
-					'label' => __( 'Date start', 'interactive-polish-map' ),
-				),
-				'date_end'   => array(
-					'type'  => 'date',
-					'label' => __( 'Date end', 'interactive-polish-map' ),
+		$this->fields = array();
+		/**
+		 * district links — one URL per province, the same data the
+		 * pre-2.0 settings page offered, now per map post
+		 */
+		foreach ( $this->get_district_names() as $key => $name ) {
+			$this->fields['districts'][ $key ] = array(
+				'type'  => 'url',
+				'label' => $name,
+			);
+		}
+		/**
+		 * per-map appearance settings — the same options as the global
+		 * settings page, but stored per post
+		 */
+		$this->fields['settings'] = array(
+			'size'   => array(
+				'type'  => 'number',
+				'label' => __( 'Map Size', 'interactive-polish-map' ),
+				'args'  => array(
+					'class'   => array( 'small-text' ),
+					'min'     => 120,
+					'max'     => 1200,
+					'default' => 500,
 				),
 			),
+			'menu'   => array(
+				'type'  => 'radio',
+				'label' => __( 'Districts List Position', 'interactive-polish-map' ),
+				'args'  => array(
+					'options' => array(
+						'hide'                => __( 'Hidden', 'interactive-polish-map' ),
+						'left'                => __( 'On left', 'interactive-polish-map' ),
+						'right'               => __( 'On right', 'interactive-polish-map' ),
+						'before'              => __( 'Before', 'interactive-polish-map' ),
+						'after'               => __( 'After', 'interactive-polish-map' ),
+						'after-two-columns'   => __( 'After two columns', 'interactive-polish-map' ),
+						'after-three-columns' => __( 'After three columns', 'interactive-polish-map' ),
+					),
+					'default' => 'after',
+				),
+			),
+			'style'  => array(
+				'type'  => 'radio',
+				'label' => __( 'Color Style', 'interactive-polish-map' ),
+				'args'  => array(
+					'options' => array(
+						'default' => __( 'Default', 'interactive-polish-map' ),
+						'own'     => __( 'My own', 'interactive-polish-map' ),
+						'auto'    => __( 'Auto Adjust', 'interactive-polish-map' ),
+					),
+					'default' => 'default',
+				),
+			),
+			'color'  => array(
+				'type'  => 'color',
+				'label' => __( 'Foreground color', 'interactive-polish-map' ),
+				'args'  => array(
+					'default' => '#4d80b3',
+				),
+			),
+			'border' => array(
+				'type'  => 'color',
+				'label' => __( 'Border Color', 'interactive-polish-map' ),
+				'args'  => array(
+					'default' => '#666',
+				),
+			),
+		);
+	}
+
+	/**
+	 * Province keys and names for the district links.
+	 *
+	 * The keys match the SVG map anchors (href="#key") and the legacy
+	 * option names, so values can migrate 1:1.
+	 *
+	 * @return array province key => province name.
+	 */
+	private function get_district_names() {
+		return array(
+			'lower-silesia'       => __( 'Lower-Silesia', 'interactive-polish-map' ),
+			'kuyavia-pomerania'   => __( 'Kuyavia-Pomerania', 'interactive-polish-map' ),
+			'lublin'              => __( 'Lublin', 'interactive-polish-map' ),
+			'lubusz'              => __( 'Lubusz', 'interactive-polish-map' ),
+			'lodzkie'             => __( 'Lodzkie', 'interactive-polish-map' ),
+			'lesser-poland'       => __( 'Lesser-Poland', 'interactive-polish-map' ),
+			'masovia'             => __( 'Masovia', 'interactive-polish-map' ),
+			'opole'               => __( 'Opole', 'interactive-polish-map' ),
+			'subcarpathia'        => __( 'Subcarpathia', 'interactive-polish-map' ),
+			'podlaskie'           => __( 'Podlaskie', 'interactive-polish-map' ),
+			'pomerania'           => __( 'Pomerania', 'interactive-polish-map' ),
+			'swietokrzyskie'      => __( 'Swietokrzyskie', 'interactive-polish-map' ),
+			'silesia'             => __( 'Silesia', 'interactive-polish-map' ),
+			'warmia-masuria'      => __( 'Warmia-Masuria', 'interactive-polish-map' ),
+			'greater-poland'      => __( 'Greater-Poland', 'interactive-polish-map' ),
+			'west-pomerania'      => __( 'West-Pomerania', 'interactive-polish-map' ),
 		);
 	}
 
@@ -155,15 +278,32 @@ class iworks_posttype_map extends iworks_posttypes {
 	 * @param WP_Post $post Current post object.
 	 */
 	public function register_meta_boxes( $post ) {
-		add_meta_box( 'event-data', __( 'Map Data', 'interactive-polish-map' ), array( $this, 'event_data' ), $this->post_type_name );
+		add_meta_box( 'districts', __( 'Districts', 'interactive-polish-map' ), array( $this, 'districts' ), $this->post_type_name, 'normal' );
+		add_meta_box( 'settings', __( 'Settings', 'interactive-polish-map' ), array( $this, 'settings' ), $this->post_type_name, 'side' );
 	}
 
 	/**
-	 * Render the Map Data meta box content.
+	 * Render the Districts meta box content.
+	 *
+	 * One URL field per province — the per-map version of the legacy
+	 * `ipm_districts_*` options.
 	 *
 	 * @param WP_Post $post Current post object.
 	 */
-	public function event_data( $post ) {
+	public function districts( $post ) {
+		wp_nonce_field( 'ipm_save_meta', 'ipm_meta_nonce' );
+		$this->get_meta_box_content( $post, $this->fields, __FUNCTION__ );
+	}
+
+	/**
+	 * Render the Settings meta box content.
+	 *
+	 * Per-map appearance settings (size, list position, colors),
+	 * mirroring the global plugin options.
+	 *
+	 * @param WP_Post $post Current post object.
+	 */
+	public function settings( $post ) {
 		wp_nonce_field( 'ipm_save_meta', 'ipm_meta_nonce' );
 		$this->get_meta_box_content( $post, $this->fields, __FUNCTION__ );
 	}
@@ -204,57 +344,48 @@ class iworks_posttype_map extends iworks_posttypes {
 		$this->save_post_meta_fields( $post_id, $post, $update, $this->fields );
 	}
 
-
 	/**
-	 * Get custom column values.
+	 * Validate the per-map settings meta values on save.
 	 *
-	 * @since 1.0.0
+	 * Radio values are checked against allowlists, the size is cast to
+	 * a positive integer, and colors are sanitized as hex colors.
 	 *
-	 * @param string  $column Column name,
-	 * @param integer $post_id Current post id (contractor),
+	 * @param mixed  $value       Sanitized value about to be stored.
+	 * @param int    $post_id     Post ID.
+	 * @param string $option_name Meta key.
+	 * @return mixed Validated value.
 	 */
-	public function custom_columns( $column, $post_id ) {
-		switch ( $column ) {
-			case 'date_start':
-				echo esc_html( $this->get_column_date( $post_id, 'event_data_date_start' ) );
-				break;
-			case 'date_end':
-				echo esc_html( $this->get_column_date( $post_id, 'event_data_date_end' ) );
-				break;
+	public function filter_meta_value( $value, $post_id, $option_name ) {
+		/**
+		 * district URLs — accept only plain http(s) URLs
+		 */
+		if ( preg_match( '/^ipm_districts_/', $option_name ) ) {
+			if ( ! is_string( $value ) || ! preg_match( '/^https?:\/\/[^\s]+$/i', $value ) ) {
+				return '';
+			}
+			return esc_url_raw( $value, array( 'http', 'https' ) );
 		}
-	}
-
-	/**
-	 * Get formatted, escaped date for admin columns.
-	 *
-	 * @param int    $post_id Post ID.
-	 * @param string $meta_name Meta field name.
-	 * @return string Formatted date or empty string.
-	 */
-	private function get_column_date( $post_id, $meta_name ) {
-		$value = get_post_meta( $post_id, $this->options->get_option_name( $meta_name ), true );
-		if ( empty( $value ) || ! is_numeric( $value ) ) {
-			return '';
+		/**
+		 * per-map appearance settings
+		 */
+		switch ( $option_name ) {
+			case 'ipm_settings_menu':
+				$allowed = array( 'hide', 'left', 'right', 'before', 'after', 'after-two-columns', 'after-three-columns' );
+				return in_array( $value, $allowed, true ) ? $value : 'after';
+			case 'ipm_settings_style':
+				$allowed = array( 'default', 'own', 'auto' );
+				return in_array( $value, $allowed, true ) ? $value : 'default';
+			case 'ipm_settings_size':
+				$size = absint( $value );
+				return ( $size >= 120 && $size <= 1200 ) ? $size : 500;
+			case 'ipm_settings_color':
+			case 'ipm_settings_border':
+				$color = sanitize_hex_color( $value );
+				return $color ? $color : '';
 		}
-		return date_i18n( get_option( 'date_format' ), absint( $value ) );
+		return $value;
 	}
 
-	/**
-	 * Change default list table columns.
-	 *
-	 * Replaces the date column with the event start/end date columns.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @param array $columns List of columns.
-	 * @return array $columns List of columns.
-	 */
-	public function add_columns( $columns ) {
-		unset( $columns['date'] );
-		$columns['date_start'] = __( 'Date Start', 'interactive-polish-map' );
-		$columns['date_end']   = __( 'Date End', 'interactive-polish-map' );
-		return $columns;
-	}
 
 }
 

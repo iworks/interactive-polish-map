@@ -250,6 +250,13 @@ class iworks_interactive_polish_map extends iworks {
 		);
 		$args['menu'] = $this->convert_legacy_menu_value( $args['menu'] );
 		/**
+		 * resolve the map post early: explicit id, else the default map
+		 */
+		$map_post_id = absint( $args['id'] );
+		if ( ! $map_post_id ) {
+			$map_post_id = $this->get_default_map_id();
+		}
+		/**
 		 * settings
 		 */
 		$class_base = 'interactive-polish-map';
@@ -260,7 +267,7 @@ class iworks_interactive_polish_map extends iworks {
 		 * provinces list UL
 		 */
 		if ( empty( $args['menu'] ) ) {
-			$args['menu'] = $this->convert_legacy_menu_value( $this->options->get_option( 'menu' ) );
+			$args['menu'] = $this->convert_legacy_menu_value( $this->get_map_setting( $map_post_id, 'menu' ) );
 		}
 		$classes[] = sprintf( '%s-%s', $class_base, $args['menu'] );
 		if ( preg_match( '/^after\-/', $args['menu'] ) ) {
@@ -279,13 +286,13 @@ class iworks_interactive_polish_map extends iworks {
 		/**
 		 * border color
 		 */
-		$border_color = $this->options->get_option( 'border' );
+		$border_color = $this->get_map_setting( $map_post_id, 'border' );
 		$map          = preg_replace( '/"#ddd"/', $border_color, $map );
 		/**
 		 * provinces colors
 		 */
-		$style = $this->options->get_option( 'style' );
-		$color = $this->options->get_option( 'color' );
+		$style = $this->get_map_setting( $map_post_id, 'style' );
+		$color = $this->get_map_setting( $map_post_id, 'color' );
 		switch ( $style ) {
 			case 'own':
 				$map = preg_replace( '/"#75c5f0"/', $color, $map );
@@ -315,7 +322,7 @@ class iworks_interactive_polish_map extends iworks {
 		 */
 		$styles = array();
 		if ( empty( $args['style'] ) ) {
-			$styles[] = sprintf( 'max-width:%dpx', $this->options->get_option( 'size' ) );
+			$styles[] = sprintf( 'max-width:%dpx', $this->get_map_setting( $map_post_id, 'size' ) );
 		} else {
 			$styles[] = sprintf( 'max-width:%dpx', $args['style'] );
 		}
@@ -326,14 +333,22 @@ class iworks_interactive_polish_map extends iworks {
 			$map
 		);
 		/**
-		 * legacy list
+		 * provinces list
 		 */
 		$list = '';
-		if ( 'hide' !== $args['menu'] && 0 === $args['id'] ) {
+		if ( 'hide' !== $args['menu'] ) {
 			$list .= sprintf( '<ul class="%s-menu">', $class_base );
 			$i     = 1;
 			foreach ( $this->legacy as $key => $legacy_name ) {
-				$url   = get_option( 'ipm_districts_' . $legacy_name, sprintf( '#%s', $key ) );
+				$url = sprintf( '#%s', $key );
+				if ( $map_post_id ) {
+					$meta = get_post_meta( $map_post_id, 'ipm_districts_' . $key, true );
+					if ( ! empty( $meta ) ) {
+						$url = $meta;
+					}
+				} else {
+					$url = get_option( 'ipm_districts_' . $legacy_name, $url );
+				}
 				$list .= sprintf(
 					'<li><a href="%s" title="%s" data-target="%s">%s</a></li>',
 					esc_attr( $url ),
@@ -363,11 +378,136 @@ class iworks_interactive_polish_map extends iworks {
 	}
 
 	/**
-	 * Admin init — initialize the options framework.
+	 * Admin init — initialize the options framework and handle the
+	 * legacy import request.
 	 */
 	public function admin_init() {
 		iworks_interactive_polish_map_options_init();
-		// add_action( 'admin_enqueue_scripts', array( $this, 'admin_enqueue_scripts' ) );
+		$this->handle_legacy_import();
+	}
+
+	/**
+	 * Handle the legacy import request from the admin notice.
+	 *
+	 * Creates the Default Map post, copies the legacy options into
+	 * its post meta (district URLs + appearance settings), marks it
+	 * as the default map, deletes the migrated options and bumps the
+	 * stored schema version.
+	 *
+	 * @since 2.1.0
+	 */
+	private function handle_legacy_import() {
+		if ( ! isset( $_GET['import'] ) || 'legacy' !== $_GET['import'] ) {
+			return;
+		}
+		if ( ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'import' ) ) {
+			return;
+		}
+		if ( ! current_user_can( $this->capability ) ) {
+			return;
+		}
+		/**
+		 * reuse the existing default map or create a new one
+		 */
+		$post_id = $this->get_default_map_id();
+		if ( ! $post_id ) {
+			$post_id = wp_insert_post(
+				array(
+					'post_type'    => 'iworks_map',
+					'post_status'  => 'publish',
+					'post_title'   => __( 'Default Map', 'interactive-polish-map' ),
+				)
+			);
+		}
+		if ( ! $post_id || is_wp_error( $post_id ) ) {
+			return;
+		}
+		update_post_meta( $post_id, 'ipm_default_map', 'yes' );
+		/**
+		 * copy legacy options into post meta
+		 */
+		$pt = new iworks_posttype_map( $this->options );
+		$pt->action_init_setup();
+		foreach ( $this->legacy as $key => $legacy_name ) {
+			$url = get_option( 'ipm_districts_' . $legacy_name );
+			if ( empty( $url ) || preg_match( '/^#/', (string) $url ) ) {
+				continue;
+			}
+			$url = $pt->filter_meta_value( $url, $post_id, 'ipm_districts_' . $key );
+			if ( ! empty( $url ) ) {
+				update_post_meta( $post_id, 'ipm_districts_' . $key, $url );
+			}
+		}
+		$size = absint( get_option( 'ipm_type' ) );
+		if ( $size >= 120 && $size <= 1200 ) {
+			update_post_meta( $post_id, 'ipm_settings_size', $size );
+		}
+		$menu = $this->convert_legacy_menu_value( get_option( 'ipm_menu' ) );
+		if ( ! empty( $menu ) ) {
+			update_post_meta( $post_id, 'ipm_settings_menu', sanitize_key( $menu ) );
+		}
+		/**
+		 * remove migrated legacy data and bump version
+		 */
+		foreach ( $this->legacy as $legacy_name ) {
+			delete_option( 'ipm_districts_' . $legacy_name );
+		}
+		delete_option( 'ipm_type' );
+		delete_option( 'ipm_menu' );
+		update_option( $this->options->get_option_name( 'version' ), $this->db_version, 'no' );
+		/**
+		 * do not add the core "post updated" notice on reload
+		 */
+		add_filter( 'redirect_post_location', '__return_empty_string', 99 );
+		/**
+		 * reload the screen the import was started from
+		 */
+		$referer = wp_get_referer();
+		if ( ! $referer ) {
+			$referer = admin_url();
+		}
+		wp_safe_redirect( remove_query_arg( array( 'import', '_wpnonce' ), $referer ) );
+		exit;
+	}
+
+	/**
+	 * Get a shortcode setting: post meta override, then global option.
+	 *
+	 * @param string $key Setting key (size, menu, style, color, border).
+	 * @return mixed Setting value.
+	 */
+	private function get_map_setting( $map_post_id, $key ) {
+		if ( $map_post_id ) {
+			$meta = get_post_meta( $map_post_id, 'ipm_settings_' . $key, true );
+			if ( '' !== $meta && null !== $meta && false !== $meta ) {
+				return $meta;
+			}
+		}
+		return $this->options->get_option( $key );
+	}
+
+	/**
+	 * Get the ID of the default map post (meta `ipm_default_map` = yes).
+	 *
+	 * @return int Post ID or 0 when none exists.
+	 */
+	private function get_default_map_id() {
+		$query = new WP_Query(
+			array(
+				'post_type'      => 'iworks_map',
+				'post_status'    => 'publish',
+				'posts_per_page' => 1,
+				'orderby'        => 'date',
+				'order'          => 'DESC',
+				'meta_key'       => 'ipm_default_map',
+				'meta_value'     => 'yes',
+				'fields'         => 'ids',
+			)
+		);
+		if ( ! empty( $query->posts ) ) {
+			return (int) $query->posts[0];
+		}
+		return 0;
 	}
 
 	/**
@@ -634,8 +774,8 @@ class iworks_interactive_polish_map extends iworks {
 				if ( $maybe_migrate ) {
 					continue;
 				}
-				$url = get_option( 'ipm_districts_' . $legacy_name, sprintf( '#%s', $key ) );
-				if ( ! empty( $url ) ) {
+				$url = get_option( 'ipm_districts_' . $legacy_name );
+				if ( ! empty( $url ) && ! preg_match( '/^#/', (string) $url ) ) {
 					$maybe_migrate = true;
 				}
 			}

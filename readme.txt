@@ -56,8 +56,12 @@ There are 3 ways to install this plugin:
 == Changelog ==
 
 = 2.1.0 - 2026-xx-xx =
+* NEW: Maps are now posts (post type `iworks_map`) — each map has its own Districts metabox with 16 province URL fields and a Settings metabox (size, list position, color style, colors) stored per map.
+* NEW: Shortcode accepts the map post: `[interactive-polish-map id="X"]` uses that map's links and settings; without `id` it falls back to the Default Map.
+* NEW: One-click import of the legacy (pre-2.0) configuration into a "Default Map" post — old options are migrated and removed.
+* NEW: Shortcode column on the Maps list table — copy `[interactive-polish-map id="X"]` with one click.
 * The [iWorks Options](https://github.com/iworks/wordpress-options-class) module has been updated to 3.1.2.
-* The [iWorks Rate](https://github.com/iworks/iworks-rate) module has been updated to 2.3.2.
+* The [iWorks Rate](https://github.com/iworks/iworks-rate) module has been updated to 2.3.3.
 * The build process has been migrated from Grunt to Bun (`bun run build`).
 * SECURITY: Added nonce and capability checks (`edit_post`) when saving Map meta fields.
 * SECURITY: Meta values are sanitized on save (dates stored as integers, strings via `sanitize_text_field()`).

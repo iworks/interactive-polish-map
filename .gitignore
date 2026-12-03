@@ -11,6 +11,8 @@ plugin-check.log
 
 # === Tools (downloaded at install time) ==================================
 wp-cli.phar
+vendor
+composer.lock
 
 # === i18n build artifacts ================================================
 languages/*.mo
