@@ -467,7 +467,12 @@ class iworks_interactive_polish_map extends iworks {
 			$referer = admin_url();
 		}
 		wp_safe_redirect( remove_query_arg( array( 'import', '_wpnonce' ), $referer ) );
-		exit;
+		/**
+		 * stop here; IPM_TESTSUITE lets the unit tests return instead
+		 */
+		if ( ! defined( 'IPM_TESTSUITE' ) ) {
+			exit;
+		}
 	}
 
 	/**

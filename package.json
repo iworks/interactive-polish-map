@@ -34,7 +34,7 @@
         "make-pot": "bun bundler/index.js make-pot",
         "update-libs": "bun bundler/index.js update-libs",
         "plugin-check": "bun bundler/index.js plugin-check",
-        "test": "phpunit --configuration tests/php/phpunit.xml",
+        "test": "vendor/bin/phpunit --configuration tests/php/phpunit.xml --testdox",
         "postinstall": "test -f wp-cli.phar || curl -sSfL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o wp-cli.phar"
     },
     "devDependencies": {
