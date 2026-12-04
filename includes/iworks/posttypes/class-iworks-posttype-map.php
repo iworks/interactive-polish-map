@@ -177,7 +177,7 @@ class iworks_posttype_map extends iworks_posttypes {
 			),
 			'menu'   => array(
 				'type'  => 'radio',
-				'label' => __( 'Districts List Position', 'interactive-polish-map' ),
+				'label' => __( 'Voivodeships List Position', 'interactive-polish-map' ),
 				'args'  => array(
 					'options' => array(
 						'hide'                => __( 'Hidden', 'interactive-polish-map' ),
@@ -219,7 +219,7 @@ class iworks_posttype_map extends iworks_posttypes {
 			),
 			'hide_empty' => array(
 				'type'  => 'checkbox',
-				'label' => __( 'Hide districts without link on the map', 'interactive-polish-map' ),
+				'label' => __( 'Hide voivodeships without link on the map', 'interactive-polish-map' ),
 				'args'  => array(
 					'default' => 0,
 				),
@@ -346,7 +346,7 @@ class iworks_posttype_map extends iworks_posttypes {
 	 * @param WP_Post $post Current post object.
 	 */
 	public function register_meta_boxes( $post ) {
-		add_meta_box( 'districts', __( 'Districts', 'interactive-polish-map' ), array( $this, 'districts' ), $this->post_type_name, 'normal' );
+		add_meta_box( 'districts', __( 'Voivodeships', 'interactive-polish-map' ), array( $this, 'districts' ), $this->post_type_name, 'normal' );
 		add_meta_box( 'settings', __( 'Settings', 'interactive-polish-map' ), array( $this, 'settings' ), $this->post_type_name, 'side' );
 	}
 

@@ -151,7 +151,7 @@
 				}),
 				el(SelectControl, {
 					label: __(
-						"Choose Districts List Position",
+						"Choose Voivodeships List Position",
 						"interactive-polish-map",
 					),
 					value: menu,
@@ -197,7 +197,7 @@
 				}),
 				el(components.CheckboxControl, {
 					label: __(
-						"Hide districts without link on the map",
+						"Hide voivodeships without link on the map",
 						"interactive-polish-map",
 					),
 					checked: !!props.attributes.hideEmpty,

@@ -1,7 +1,7 @@
 === Interactive Polish Map  ===
 Contributors: iworks
 Donate link: https://ko-fi.com/iworks?utm_source=interactive-polish-map&utm_medium=readme-donate
-Tags: map, polish, interactive, svg, responsible
+Tags: block, map, poland, svg, interactive
 Requires at least: PLUGIN_REQUIRES_WORDPRESS
 Tested up to: PLUGIN_TESTED_WORDPRESS
 Stable tag: PLUGIN_VERSION
@@ -15,7 +15,7 @@ PLUGIN_DESCRIPTION
 
 The best way to convert a list of Polish regions into a stylish clickable SVG map.
 
-Each map is a separate post: set a URL for any province you want to be clickable, adjust size, colors and the districts list position — all per map. Districts without a link can stay visible (not clickable) or be hidden on the map, and the provinces list shows only the linked districts. One map can be marked as the Default Map and used by the shortcode or the block without any extra configuration.
+Each map is a separate post: set a URL for any province you want to be clickable, adjust size, colors and the voivodeships list position — all per map. Voivodeships without a link can stay visible (not clickable) or be hidden on the map, and the list shows only the linked voivodeships. One map can be marked as the Default Map and used by the shortcode or the block without any extra configuration.
 
 The map is fully responsive — no action from you is required.
 
@@ -57,14 +57,14 @@ There are 3 ways to install this plugin:
 
 == Changelog ==
 
-= 2.0.0 - 2026-xx-xx =
-* NEW: Maps are now posts (post type `iworks_map`) — each map has its own Districts metabox with 16 province URL fields and a Settings metabox (size, list position, color style, colors, hide empty districts) stored per map.
+= 2.0.0 - 2026-12-04 =
+* NEW: Maps are now posts (post type `iworks_map`) — each map has its own Voivodeships metabox with 16 province URL fields and a Settings metabox (size, list position, color style, colors, hide empty voivodeships) stored per map.
 * NEW: Shortcode accepts the map post: `[interactive-polish-map id="X"]` uses that map's links and settings; without `id` it falls back to the Default Map. Invalid ids fall back too.
 * NEW: One-click import of the previous configuration into a "Default Map" post — old options are migrated and removed.
 * NEW: Shortcode column on the Maps list table — copy `[interactive-polish-map id="X"]` with one click.
-* NEW: District URLs accept full `https?://` URLs, in-page `#fragment` anchors, and site-relative `/path` values.
-* NEW: "Hide districts without link" option — hides empty districts on the map; when off, empty districts keep their background but are not clickable.
-* NEW: The districts list shows only districts that have a link.
+* NEW: Voivodeship URLs accept full `https?://` URLs, in-page `#fragment` anchors, and site-relative `/path` values.
+* NEW: "Hide voivodeships without link" option — hides empty voivodeships on the map; when off, empty voivodeships keep their background but are not clickable.
+* NEW: The list shows only voivodeships that have a link.
 * NEW: Picking a map in the block editor copies the map's settings (size, list position, hide empty) into the block.
 * NEW: Custom REST endpoint `/interactive-polish-map/v1/maps` feeds the block editor map selector.
 * The [iWorks Options](https://github.com/iworks/wordpress-options-class) module has been updated to 3.1.2.
@@ -75,7 +75,7 @@ There are 3 ways to install this plugin:
 * SECURITY: Meta values are escaped in the admin list table (`esc_html()`).
 * SECURITY: Options sanitization improved — colors use `sanitize_hex_color()`, radio options are validated against allowlists.
 * SECURITY: Widget output is sanitized and escaped; removed broken cache and `extract()` usage.
-* SECURITY: District URLs are strictly validated on save (only `http(s)`, `#fragment`, or site-relative paths; anything else is dropped).
+* SECURITY: Voivodeship URLs are strictly validated on save (only `http(s)`, `#fragment`, or site-relative paths; anything else is dropped).
 * FIXED: Widget translations were using a wrong text domain (`interactive_polish_map` instead of `interactive-polish-map`).
 
 = 1.2.1 - 2025-01-18 =

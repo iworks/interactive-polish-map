@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04T12:47:07+00:00\n"
+"POT-Creation-Date: 2026-12-04T14:58:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: interactive-polish-map\n"
@@ -64,7 +64,7 @@ msgstr ""
 
 #: etc/options.php:53
 #: includes/iworks/posttypes/class-iworks-posttype-map.php:180
-msgid "Districts List Position"
+msgid "Voivodeships List Position"
 msgstr ""
 
 #: etc/options.php:56
@@ -301,7 +301,7 @@ msgstr ""
 
 #: includes/iworks/posttypes/class-iworks-posttype-map.php:222
 #: assets/blocks/map/editor.js:199
-msgid "Hide districts without link on the map"
+msgid "Hide voivodeships without link on the map"
 msgstr ""
 
 #: includes/iworks/posttypes/class-iworks-posttype-map.php:264
@@ -413,7 +413,7 @@ msgid "Map Description"
 msgstr ""
 
 #: includes/iworks/posttypes/class-iworks-posttype-map.php:349
-msgid "Districts"
+msgid "Voivodeships"
 msgstr ""
 
 #: includes/iworks/posttypes/class-iworks-posttype-map.php:350
@@ -425,7 +425,7 @@ msgid "Uses the Default Map, or the first published map."
 msgstr ""
 
 #: assets/blocks/map/editor.js:153
-msgid "Choose Districts List Position"
+msgid "Choose Voivodeships List Position"
 msgstr ""
 
 #: assets/blocks/map/block.json

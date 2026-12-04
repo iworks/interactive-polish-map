@@ -50,7 +50,7 @@ function iworks_interactive_polish_map_options() {
 			array(
 				'name'              => 'menu',
 				'type'              => 'radio',
-				'th'                => __( 'Districts List Position', 'interactive-polish-map' ),
+				'th'                => __( 'Voivodeships List Position', 'interactive-polish-map' ),
 				'default'           => 'after',
 				'radio'             => array(
 					'hide'                => array( 'label' => __( 'Hidden', 'interactive-polish-map' ) ),
