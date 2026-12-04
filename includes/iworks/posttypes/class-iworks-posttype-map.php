@@ -237,22 +237,22 @@ class iworks_posttype_map extends iworks_posttypes {
 	 */
 	private function get_district_names() {
 		return array(
-			'lower-silesia'       => __( 'Lower-Silesia', 'interactive-polish-map' ),
-			'kuyavia-pomerania'   => __( 'Kuyavia-Pomerania', 'interactive-polish-map' ),
+			'lower-silesia'       => __( 'Lower Silesian', 'interactive-polish-map' ),
+			'kuyavia-pomerania'   => __( 'Kuyavian-Pomeranian', 'interactive-polish-map' ),
 			'lublin'              => __( 'Lublin', 'interactive-polish-map' ),
 			'lubusz'              => __( 'Lubusz', 'interactive-polish-map' ),
 			'lodzkie'             => __( 'Lodzkie', 'interactive-polish-map' ),
 			'lesser-poland'       => __( 'Lesser-Poland', 'interactive-polish-map' ),
-			'masovia'             => __( 'Masovia', 'interactive-polish-map' ),
+			'masovia'             => __( 'Masovian', 'interactive-polish-map' ),
 			'opole'               => __( 'Opole', 'interactive-polish-map' ),
-			'subcarpathia'        => __( 'Subcarpathia', 'interactive-polish-map' ),
+			'subcarpathia'        => __( 'Subcarpathian', 'interactive-polish-map' ),
 			'podlaskie'           => __( 'Podlaskie', 'interactive-polish-map' ),
-			'pomerania'           => __( 'Pomerania', 'interactive-polish-map' ),
+			'pomerania'           => __( 'Pomeranian', 'interactive-polish-map' ),
 			'swietokrzyskie'      => __( 'Swietokrzyskie', 'interactive-polish-map' ),
 			'silesia'             => __( 'Silesia', 'interactive-polish-map' ),
 			'warmia-masuria'      => __( 'Warmia-Masuria', 'interactive-polish-map' ),
 			'greater-poland'      => __( 'Greater-Poland', 'interactive-polish-map' ),
-			'west-pomerania'      => __( 'West-Pomerania', 'interactive-polish-map' ),
+			'west-pomerania'      => __( 'West-Pomeranian', 'interactive-polish-map' ),
 		);
 	}
 
