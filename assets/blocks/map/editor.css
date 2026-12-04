@@ -7,3 +7,16 @@
 .wp-block-interactive-polish-map-map .components-input-control__container select.components-select-control__input {
   height: 2.6em;
 }
+
+/**
+ * editor: keep the map controls readable on a white surface
+ */
+.block-editor-block-list__block .wp-block-interactive-polish-map-map,
+.wp-block-interactive-polish-map-map {
+  background-color: #fff;
+  padding: 0.5em;
+}
+.block-editor-block-list__block .wp-block-interactive-polish-map-map .components-base-control + .components-base-control,
+.wp-block-interactive-polish-map-map .components-base-control + .components-base-control {
+  margin-top: 1em;
+}

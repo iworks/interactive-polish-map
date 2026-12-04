@@ -13,9 +13,11 @@ PLUGIN_DESCRIPTION
 
 == Description ==
 
-The best way to convert a list of Polish regions into stylish clickable SVG map.
+The best way to convert a list of Polish regions into a stylish clickable SVG map.
 
-The map is fully responsible - no any action from you is required.
+Each map is a separate post: set a URL for any province you want to be clickable, adjust size, colors and the districts list position — all per map. Districts without a link can stay visible (not clickable) or be hidden on the map, and the provinces list shows only the linked districts. One map can be marked as the Default Map and used by the shortcode or the block without any extra configuration.
+
+The map is fully responsive — no action from you is required.
 
 == Installation ==
 
@@ -30,7 +32,7 @@ There are 3 ways to install this plugin:
 1. **Click** Yes, and WordPress completes the installation.
 1. **Activate** the plugin.
 1. A new menu `Interactive Polish Map` in `Settings` will appear in your Admin Menu.
-1. Place **[mapa-polski]** in your post or page.
+1. Create a map under **Maps > Add New**, set province links, and place the **Interactive Polish Map** block or the **[interactive-polish-map]** shortcode in your post or page.
 
 ***
 
@@ -42,7 +44,7 @@ There are 3 ways to install this plugin:
 1. Upload the .zip file you just downloaded
 1. Activate the plugin
 1. A new menu `Interactive Polish Map` in `Settings` will appear in your Admin Menu.
-1. Place **[mapa-polski]** in your post or page.
+1. Create a map under **Maps > Add New**, set province links, and place the **Interactive Polish Map** block or the **[interactive-polish-map]** shortcode in your post or page.
 
 ***
 
@@ -51,15 +53,20 @@ There are 3 ways to install this plugin:
 1. Upload `interactive-polish-map` folder to the `/wp-content/plugins/` directory
 1. Activate the plugin through the 'Plugins' menu in WordPress
 1. A new menu `Interactive Polish Map` in `Settings` will appear in your Admin Menu.
-1. Place **[mapa-polski]** in your post or page.
+1. Create a map under **Maps > Add New**, set province links, and place the **Interactive Polish Map** block or the **[interactive-polish-map]** shortcode in your post or page.
 
 == Changelog ==
 
-= 2.1.0 - 2026-xx-xx =
-* NEW: Maps are now posts (post type `iworks_map`) — each map has its own Districts metabox with 16 province URL fields and a Settings metabox (size, list position, color style, colors) stored per map.
-* NEW: Shortcode accepts the map post: `[interactive-polish-map id="X"]` uses that map's links and settings; without `id` it falls back to the Default Map.
-* NEW: One-click import of the legacy (pre-2.0) configuration into a "Default Map" post — old options are migrated and removed.
+= 2.0.0 - 2026-xx-xx =
+* NEW: Maps are now posts (post type `iworks_map`) — each map has its own Districts metabox with 16 province URL fields and a Settings metabox (size, list position, color style, colors, hide empty districts) stored per map.
+* NEW: Shortcode accepts the map post: `[interactive-polish-map id="X"]` uses that map's links and settings; without `id` it falls back to the Default Map. Invalid ids fall back too.
+* NEW: One-click import of the previous configuration into a "Default Map" post — old options are migrated and removed.
 * NEW: Shortcode column on the Maps list table — copy `[interactive-polish-map id="X"]` with one click.
+* NEW: District URLs accept full `https?://` URLs, in-page `#fragment` anchors, and site-relative `/path` values.
+* NEW: "Hide districts without link" option — hides empty districts on the map; when off, empty districts keep their background but are not clickable.
+* NEW: The districts list shows only districts that have a link.
+* NEW: Picking a map in the block editor copies the map's settings (size, list position, hide empty) into the block.
+* NEW: Custom REST endpoint `/interactive-polish-map/v1/maps` feeds the block editor map selector.
 * The [iWorks Options](https://github.com/iworks/wordpress-options-class) module has been updated to 3.1.2.
 * The [iWorks Rate](https://github.com/iworks/iworks-rate) module has been updated to 2.3.3.
 * The build process has been migrated from Grunt to Bun (`bun run build`).
@@ -68,27 +75,14 @@ There are 3 ways to install this plugin:
 * SECURITY: Meta values are escaped in the admin list table (`esc_html()`).
 * SECURITY: Options sanitization improved — colors use `sanitize_hex_color()`, radio options are validated against allowlists.
 * SECURITY: Widget output is sanitized and escaped; removed broken cache and `extract()` usage.
+* SECURITY: District URLs are strictly validated on save (only `http(s)`, `#fragment`, or site-relative paths; anything else is dropped).
 * FIXED: Widget translations were using a wrong text domain (`interactive_polish_map` instead of `interactive-polish-map`).
 
-= 2.0.3 - 2025-02-23 =
+= 1.2.1 - 2025-01-18 =
 * The [iWorks Options](https://github.com/iworks/wordpress-options-class) module has been updated to 2.9.6.
 * The [iWorks Rate](https://github.com/iworks/iworks-rate) module has been updated to 2.2.3.
-
-= 2.0.2 - 2023-03-13 =
-* The [iWorks Options](https://github.com/iworks/wordpress-options-class) module has been updated to 2.9.2.
-* The [iWorks Rate](https://github.com/iworks/iworks-rate) module has been updated to 2.1.9.
 * The function `strip_tags()` has been replaced by the function `wp_strip_all_tags()`.
 * The function `rand()` has been replaced by the function `wp_rand()`.
-
-= 2.0.1 - 2021-01-20 =
-* The [iWorks Options](https://github.com/iworks/wordpress-options-class) module has been updated to 2.7.3.
-* The [iWorks Rate](https://github.com/iworks/iworks-rate) module has been updated to 2.0.6.
-
-= 2.0.0 - 2021-07-08 =
-* Replaced png by svg image.
-* Added Gutenberg block.
-* The [iWorks Rate](https://github.com/iworks/iworks-rate) module has been updated to 1.0.3.
-* The [iWorks Options](https://github.com/iworks/wordpress-options-class) module has been updated to 2.6.9.
 
 = 1.1 - 2015-08-08 =
 * IMPROVEMENT: Update method of WP_Widget - remove deprecated constructor.

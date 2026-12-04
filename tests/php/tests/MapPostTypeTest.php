@@ -55,7 +55,8 @@ class MapPostTypeTest extends TestCase {
 			'javascript rejected' => array( 'javascript:alert(1)', '' ),
 			'ftp rejected'       => array( 'ftp://example.com/x', '' ),
 			'garbage rejected'   => array( 'not a url <<<', '' ),
-			'anchor rejected'    => array( '#lower-silesia', '' ),
+			'anchor accepted'    => array( '#lower-silesia', '#lower-silesia' ),
+			'relative accepted'  => array( '/powiaty/dolny', '/powiaty/dolny' ),
 			'empty rejected'     => array( '', '' ),
 		);
 	}

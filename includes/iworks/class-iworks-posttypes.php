@@ -168,10 +168,24 @@ abstract class iworks_posttypes {
 			 * build
 			 */
 			$content .= sprintf( '<div class="iworks-build_a_house-row iworks-build_a_house-row-%s">', esc_attr( $key ) );
+			$field = $this->options->get_field_by_type( $type, $name, $value, $args );
 			if ( isset( $data['label'] ) && ! empty( $data['label'] ) ) {
-				$content .= sprintf( '<label for=%s">%s</label>', esc_attr( $args['id'] ), esc_html( $data['label'] ) );
+				$label = sprintf(
+					'<label for="%s">%s</label>',
+					esc_attr( $args['id'] ),
+					esc_html( $data['label'] )
+				);
+				if ( 'checkbox' === $type ) {
+					/**
+					 * checkbox first, then the label
+					 */
+					$content .= $field . $label;
+				} else {
+					$content .= $label . $field;
+				}
+			} else {
+				$content .= $field;
 			}
-			$content .= $this->options->get_field_by_type( $type, $name, $value, $args );
 			if ( isset( $data['description'] ) ) {
 				$content .= sprintf( '<p class="description">%s</p>', wp_kses_post( $data['description'] ) );
 			}
@@ -199,9 +213,15 @@ abstract class iworks_posttypes {
 		}
 		foreach ( $fields as $group => $group_data ) {
 			$post_key = $this->options->get_option_name( $group );
-			if ( isset( $_POST[ $post_key ] ) ) {
+			if ( isset( $_POST[ $post_key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in save_post_meta before this call.
+				/**
+				 * nonce is verified and request is authorized in the
+				 * caller (save_post_meta), values are sanitized below
+				 */
+				// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- verified and sanitized above/below.
+				$post_data = wp_unslash( $_POST[ $post_key ] );
 				foreach ( $group_data as $key => $data ) {
-					$value = isset( $_POST[ $post_key ][ $key ] ) ? $_POST[ $post_key ][ $key ] : null;
+					$value = isset( $post_data[ $key ] ) ? $post_data[ $key ] : null;
 					if ( is_string( $value ) ) {
 						$value = trim( $value );
 					} elseif ( is_array( $value ) ) {

@@ -127,7 +127,7 @@ class iworks_interactive_polish_map extends iworks {
 		$this->base       = dirname( dirname( __FILE__ ) );
 		$this->dir        = basename( dirname( $this->base ) );
 		$this->version    = 'PLUGIN_VERSION';
-		$this->capability = apply_filters( 'interactive_polish_map_capability', 'manage_options' );
+		$this->capability = apply_filters( 'iworks_interactive_polish_map_capability', 'manage_options' );
 		/**
 		 * WordPress Hooks
 		 */
@@ -242,17 +242,36 @@ class iworks_interactive_polish_map extends iworks {
 	public function shortcode( $atts ) {
 		$args         = shortcode_atts(
 			array(
-				'id'    => 0,
-				'menu'  => null,
-				'style' => null,
+				'id'         => 0,
+				'menu'       => null,
+				'size'       => null,
+				'hide-empty' => null,
 			),
 			$atts
 		);
+		/**
+		 * legacy attribute name: style was the map width before 2.1
+		 */
+		if ( empty( $args['size'] ) && isset( $atts['style'] ) ) {
+			$args['size'] = $atts['style'];
+		}
 		$args['menu'] = $this->convert_legacy_menu_value( $args['menu'] );
 		/**
-		 * resolve the map post early: explicit id, else the default map
+		 * resolve the map post: explicit id, else the default map,
+		 * else 0 which makes get_map_setting() use the legacy options
 		 */
-		$map_post_id = absint( $args['id'] );
+		$map_post_id = 0;
+		$requested_id = absint( $args['id'] );
+		if ( $requested_id ) {
+			$map_post = get_post( $requested_id );
+			if (
+				$map_post instanceof WP_Post
+				&& 'iworks_map' === $map_post->post_type
+				&& 'publish' === $map_post->post_status
+			) {
+				$map_post_id = $requested_id;
+			}
+		}
 		if ( ! $map_post_id ) {
 			$map_post_id = $this->get_default_map_id();
 		}
@@ -321,10 +340,10 @@ class iworks_interactive_polish_map extends iworks {
 		 * styles
 		 */
 		$styles = array();
-		if ( empty( $args['style'] ) ) {
+		if ( empty( $args['size'] ) ) {
 			$styles[] = sprintf( 'max-width:%dpx', $this->get_map_setting( $map_post_id, 'size' ) );
 		} else {
-			$styles[] = sprintf( 'max-width:%dpx', $args['style'] );
+			$styles[] = sprintf( 'max-width:%dpx', $args['size'] );
 		}
 		$map = sprintf(
 			'<div class="%s-map" style="%s">%s</div>',
@@ -333,22 +352,71 @@ class iworks_interactive_polish_map extends iworks {
 			$map
 		);
 		/**
-		 * provinces list
+		 * provinces list + SVG links
+		 *
+		 * links are filled from the resolved map post regardless of the
+		 * menu visibility; the list itself is only rendered when visible
 		 */
 		$list = '';
 		if ( 'hide' !== $args['menu'] ) {
 			$list .= sprintf( '<ul class="%s-menu">', $class_base );
-			$i     = 1;
-			foreach ( $this->legacy as $key => $legacy_name ) {
-				$url = sprintf( '#%s', $key );
-				if ( $map_post_id ) {
-					$meta = get_post_meta( $map_post_id, 'ipm_districts_' . $key, true );
-					if ( ! empty( $meta ) ) {
-						$url = $meta;
-					}
-				} else {
-					$url = get_option( 'ipm_districts_' . $legacy_name, $url );
+		}
+		$hide_empty = null !== $args['hide-empty']
+			? (bool) $args['hide-empty']
+			: (bool) $this->get_map_setting( $map_post_id, 'hide_empty' );
+		foreach ( $this->legacy as $key => $legacy_name ) {
+			$url = sprintf( '#%s', $key );
+			if ( $map_post_id ) {
+				$meta = get_post_meta( $map_post_id, 'ipm_districts_' . $key, true );
+				if ( ! empty( $meta ) ) {
+					$url = $meta;
 				}
+			} else {
+				$url = get_option( 'ipm_districts_' . $legacy_name, $url );
+			}
+			$re = sprintf( '/href="#%s"/', $key );
+			$empty_url = sprintf( '#%s', $key );
+			if ( $url === $empty_url ) {
+				/**
+				 * no link for this district
+				 */
+				if ( $hide_empty ) {
+					/**
+					 * hide the shape: transparent fill only, the
+					 * border (stroke) stays visible; match the
+					 * exact id attribute so similar district keys
+					 * (silesia vs lower-silesia) never collide
+					 */
+					$map = preg_replace(
+						sprintf(
+							'/(<a[^>]*\sid="%s"\s*>\s*<path[^>]*?)\sfill="[^"]*"/s',
+							preg_quote( $key, '/' )
+						),
+						'$1 fill="none"',
+						$map
+					);
+				} else {
+					/**
+					 * keep the shape (background) but remove the
+					 * link: strip the href attributes from the
+					 * anchor so it is not clickable, and keep the
+					 * id for JS targeting; mark it for CSS
+					 */
+					$map = preg_replace(
+						sprintf(
+							'/(<a[^>]*?)\s(?:xlink:)?href="[^"]*"([^>]*\sid="%s"[^>]*>)/s',
+							preg_quote( $key, '/' )
+						),
+						'$1 class="ipm-empty"$2',
+						$map
+					);
+				}
+				continue;
+			}
+			/**
+			 * the list shows only districts that have a link
+			 */
+			if ( 'hide' !== $args['menu'] ) {
 				$list .= sprintf(
 					'<li><a href="%s" title="%s" data-target="%s">%s</a></li>',
 					esc_attr( $url ),
@@ -356,10 +424,11 @@ class iworks_interactive_polish_map extends iworks {
 					esc_html( $key ),
 					esc_html( $this->provinces_names[ $key ] )
 				);
-				$re    = sprintf( '/href="#%s"/', $key );
-				$value = sprintf( 'href="%s"', esc_attr( $url ) );
-				$map   = preg_replace( $re, $value, $map );
 			}
+			$value = sprintf( 'href="%s"', esc_attr( $url ) );
+			$map   = preg_replace( $re, $value, $map );
+		}
+		if ( 'hide' !== $args['menu'] ) {
 			$list .= '</ul>';
 		}
 		/**
@@ -504,9 +573,11 @@ class iworks_interactive_polish_map extends iworks {
 				'posts_per_page' => 1,
 				'orderby'        => 'date',
 				'order'          => 'DESC',
-				'meta_key'       => 'ipm_default_map',
-				'meta_value'     => 'yes',
 				'fields'         => 'ids',
+				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- single meta flag, indexed by post ID lookup; the map count is small.
+				'meta_key'       => 'ipm_default_map',
+				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- see meta_key note.
+				'meta_value'     => 'yes',
 			)
 		);
 		if ( ! empty( $query->posts ) ) {
@@ -528,6 +599,15 @@ class iworks_interactive_polish_map extends iworks {
 			$this->version
 		);
 		/**
+		 * block: map: frontend style declared in block.json
+		 */
+		wp_register_style(
+			'ipm-block-map',
+			sprintf( plugins_url( '/assets/styles/frontend%s.css', $this->base ), $this->dev ? '' : '.min' ),
+			array(),
+			$this->version
+		);
+		/**
 		 * BLock: map: editor.css
 		 */
 		$file = plugins_url( '/assets/blocks/map/editor.css', $this->base );
@@ -541,13 +621,13 @@ class iworks_interactive_polish_map extends iworks {
 		 * block: map: editor.js
 		 */
 		$file    = plugins_url( '/assets/blocks/map/editor.js', $this->base );
-		$handler = 'ipm-block-map-editor';
 		$handler = $this->options->get_option_name( 'map-editor' );
 		wp_register_script(
 			$handler,
 			$file,
 			array( 'wp-editor', 'wp-blocks', 'wp-element', 'wp-i18n', 'wp-block-editor' ),
-			$this->version
+			$this->version,
+			false
 		);
 		wp_set_script_translations(
 			$handler,
@@ -734,6 +814,66 @@ class iworks_interactive_polish_map extends iworks {
 				'render_callback' => array( $this, 'block_render_map' ),
 			)
 		);
+		/**
+		 * REST endpoint: published maps for the block selector
+		 */
+		add_action( 'rest_api_init', array( $this, 'rest_register_maps_endpoint' ) );
+	}
+
+	/**
+	 * Register the REST route listing published maps.
+	 *
+	 * @since 2.1.0
+	 */
+	public function rest_register_maps_endpoint() {
+		register_rest_route(
+			'interactive-polish-map/v1',
+			'/maps',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'rest_get_maps' ),
+				'permission_callback' => array( $this, 'rest_can_edit_posts' ),
+			)
+		);
+	}
+
+	/**
+	 * Permission check for the maps endpoint: editors and up.
+	 *
+	 * @return bool Whether the current user can edit posts.
+	 */
+	public function rest_can_edit_posts() {
+		return current_user_can( 'edit_posts' );
+	}
+
+	/**
+	 * List published maps for the block selector.
+	 *
+	 * @return WP_REST_Response Response with id/title/default entries.
+	 */
+	public function rest_get_maps() {
+		$query = new WP_Query(
+			array(
+				'post_type'      => 'iworks_map',
+				'post_status'    => 'publish',
+				'posts_per_page' => 100,
+				'orderby'        => 'date',
+				'order'          => 'DESC',
+				'no_found_rows'  => true,
+			)
+		);
+		$maps = array();
+		foreach ( $query->posts as $post ) {
+			$maps[] = array(
+				'id'         => (int) $post->ID,
+				'title'      => get_the_title( $post ),
+				'default'    => 'yes' === get_post_meta( $post->ID, 'ipm_default_map', true ),
+				'size'       => (int) get_post_meta( $post->ID, 'ipm_settings_size', true ),
+				'menu'       => (string) get_post_meta( $post->ID, 'ipm_settings_menu', true ),
+				'hide_empty' => (int) get_post_meta( $post->ID, 'ipm_settings_hide_empty', true ),
+			);
+		}
+		return rest_ensure_response( $maps );
 	}
 
 	/**
@@ -749,12 +889,18 @@ class iworks_interactive_polish_map extends iworks {
 		$attributes         = wp_parse_args(
 			$attributes,
 			array(
-				'style' => 400,
-				'menu'  => 'hide',
+				'size' => 400,
+				'menu' => 'hide',
 			)
 		);
+		/**
+		 * block attribute hideEmpty maps to the hide-empty shortcode arg
+		 */
+		if ( isset( $attributes['hideEmpty'] ) ) {
+			$attributes['hide-empty'] = $attributes['hideEmpty'] ? '1' : '0';
+		}
 		$wrapper_markup     = '<div %1$s>%2$s</div>';
-		$items_markup       = $this->Shortcode( $attributes );
+		$items_markup       = $this->shortcode( $attributes );
 		$wrapper_attributes = get_block_wrapper_attributes();
 		return sprintf(
 			$wrapper_markup,

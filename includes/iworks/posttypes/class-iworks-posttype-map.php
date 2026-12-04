@@ -76,6 +76,37 @@ class iworks_posttype_map extends iworks_posttypes {
 		add_filter( "manage_{$this->get_name()}_posts_columns", array( $this, 'add_columns' ) );
 		add_action( 'manage_posts_custom_column', array( $this, 'custom_columns' ), 10, 2 );
 		add_action( "manage_{$this->get_name()}_posts_custom_column", array( $this, 'custom_columns' ), 10, 2 );
+		/**
+		 * copy-shortcode button on the maps list table
+		 */
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
+	}
+
+	/**
+	 * Enqueue admin script and style on the maps list screen.
+	 *
+	 * @param string $hook Current admin page hook.
+	 */
+	public function enqueue_admin_assets( $hook ) {
+		if ( 'edit.php' !== $hook ) {
+			return;
+		}
+		if ( ! isset( $_GET['post_type'] ) || $this->get_name() !== sanitize_key( wp_unslash( $_GET['post_type'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen check, no state change.
+			return;
+		}
+		wp_enqueue_script(
+			$this->options->get_option_name( 'admin' ),
+			$this->root_url . sprintf( '/assets/scripts/admin%s.js', $this->debug ? '' : '.min' ),
+			array( 'jquery' ),
+			$this->version,
+			true
+		);
+		wp_enqueue_style(
+			$this->options->get_option_name( 'admin' ),
+			$this->root_url . sprintf( '/assets/styles/admin%s.css', $this->debug ? '' : '.min' ),
+			array(),
+			$this->version
+		);
 	}
 
 	/**
@@ -104,8 +135,10 @@ class iworks_posttype_map extends iworks_posttypes {
 		}
 		$shortcode = sprintf( '[interactive-polish-map id="%d"]', $post_id );
 		printf(
-			'<input type="text" class="ipm-shortcode-column" readonly value="%s" onclick="this.select()" style="width:100%%" />',
-			esc_attr( $shortcode )
+			'<span class="ipm-shortcode-row"><input type="text" class="ipm-shortcode-column" readonly value="%s" onclick="this.select()" /><button type="button" class="button button-small ipm-copy-shortcode" data-shortcode="%1$s" data-copied="%3$s" aria-label="%2$s" title="%2$s"><span class="dashicons dashicons-admin-page" aria-hidden="true"></span></button></span>',
+			esc_attr( $shortcode ),
+			esc_attr__( 'Copy shortcode', 'interactive-polish-map' ),
+			esc_attr__( 'Copied!', 'interactive-polish-map' )
 		);
 	}
 
@@ -182,6 +215,13 @@ class iworks_posttype_map extends iworks_posttypes {
 				'label' => __( 'Border Color', 'interactive-polish-map' ),
 				'args'  => array(
 					'default' => '#666',
+				),
+			),
+			'hide_empty' => array(
+				'type'  => 'checkbox',
+				'label' => __( 'Hide districts without link on the map', 'interactive-polish-map' ),
+				'args'  => array(
+					'default' => 0,
 				),
 			),
 		);
@@ -270,6 +310,34 @@ class iworks_posttype_map extends iworks_posttypes {
 			'register_meta_box_cb' => array( $this, 'register_meta_boxes' ),
 		);
 		$this->types[ $this->post_type_name ] = register_post_type( $this->post_type_name, $args );
+		/**
+		 * expose the default-map flag in REST so the block editor
+		 * can label the default map in the selector
+		 */
+		register_post_meta(
+			$this->post_type_name,
+			'ipm_default_map',
+			array(
+				'type'              => 'string',
+				'single'            => true,
+				'default'           => '',
+				'show_in_rest'      => true,
+				'auth_callback'     => function () {
+					return current_user_can( 'edit_posts' );
+				},
+				'sanitize_callback' => array( $this, 'sanitize_default_map_meta' ),
+			)
+		);
+	}
+
+	/**
+	 * Sanitize the default-map flag: only 'yes' is allowed.
+	 *
+	 * @param string $value Raw meta value.
+	 * @return string 'yes' or empty string.
+	 */
+	public function sanitize_default_map_meta( $value ) {
+		return 'yes' === $value ? 'yes' : '';
 	}
 
 	/**
@@ -357,10 +425,28 @@ class iworks_posttype_map extends iworks_posttypes {
 	 */
 	public function filter_meta_value( $value, $post_id, $option_name ) {
 		/**
-		 * district URLs — accept only plain http(s) URLs
+		 * district URLs — accept plain http(s) URLs or #fragment
+		 * values (in-page anchors), anything else is dropped
 		 */
 		if ( preg_match( '/^ipm_districts_/', $option_name ) ) {
-			if ( ! is_string( $value ) || ! preg_match( '/^https?:\/\/[^\s]+$/i', $value ) ) {
+			if ( ! is_string( $value ) ) {
+				return '';
+			}
+			$value = trim( $value );
+			if ( '' === $value ) {
+				return '';
+			}
+			if ( 0 === strpos( $value, '#' ) ) {
+				$fragment = sanitize_key( substr( $value, 1 ) );
+				return $fragment ? '#' . $fragment : '';
+			}
+			if ( 0 === strpos( $value, '/' ) ) {
+				/**
+				 * site-relative path
+				 */
+				return esc_url_raw( $value, array( 'http', 'https' ) );
+			}
+			if ( ! preg_match( '/^https?:\/\/[^\s]+$/i', $value ) ) {
 				return '';
 			}
 			return esc_url_raw( $value, array( 'http', 'https' ) );
@@ -382,6 +468,8 @@ class iworks_posttype_map extends iworks_posttypes {
 			case 'ipm_settings_border':
 				$color = sanitize_hex_color( $value );
 				return $color ? $color : '';
+			case 'ipm_settings_hide_empty':
+				return $value ? 1 : 0;
 		}
 		return $value;
 	}

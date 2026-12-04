@@ -1,6 +1,18 @@
 .interactive-polish-map-map path:hover {
   opacity: 0.8;
 }
+.interactive-polish-map-map {
+  /**
+   * anchors of districts without a link: not interactive,
+   * no hover highlight either
+   */
+}
+.interactive-polish-map-map a.ipm-empty {
+  cursor: default;
+}
+.interactive-polish-map-map a.ipm-empty path:hover {
+  opacity: 1;
+}
 @media screen and (min-width: 768px) {
   .interactive-polish-map-left, .interactive-polish-map-right {
     display: grid;

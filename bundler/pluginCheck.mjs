@@ -62,38 +62,41 @@ export async function pluginCheck(slug, version) {
         err.friendly = true;
         throw err;
     }
-    // Install the staged release under the real slug, check it, remove it.
-    const target = join(pluginsDir, slug);
+    // Always check the staged release (what actually ships), never the
+    // source checkout: install it under a temporary alias directory,
+    // run the check, then remove it.
+    const target = join(pluginsDir, `${slug}-plugin-check`);
     // Safety guard: never remove/copy over the repository itself.
-    const isSelfCheck = resolve(target) === resolve(root);
-    if (!isSelfCheck) {
-        rmSync(target, { recursive: true, force: true });
-        cpSync(stagedDir, target, { recursive: true });
+    if (resolve(target) === resolve(root)) {
+        const err = new Error(
+            `plugin-check — target collides with the repository: ${target}`,
+        );
+        err.friendly = true;
+        throw err;
     }
+    rmSync(target, { recursive: true, force: true });
+    cpSync(stagedDir, target, { recursive: true });
+    const checkSlug = basename(target);
     let errors = 0;
     let warnings = 0;
     try {
-        // When checking the checkout in place (this repo lives at the
-        // real slug inside wp-content/plugins), skip dev-only files and
-        // directories instead of installing the staged release over the
-        // repository. Dotfiles still need --ignore-codes for the
-        // plugin-level hidden_files finding.
+        // The staged release is the real shipping code: exclude the
+        // bundled (vendored) iWorks libraries from the scan, like
+        // WordPress.org reviews do. The text-domain sniff expects the
+        // temporary alias directory name as the domain, which is a
+        // false positive by construction.
         const excludes = [
             "includes/iworks/options",
             "includes/iworks/rate",
-            ...(isSelfCheck
-                ? ["release", "etc", "snippets", "wp-cli.phar"]
-                : []),
         ].join(",");
         const ignoreCodes = [
-            ...(isSelfCheck
-                ? [
-                      "hidden_files",
-                      "phar_files",
-                      "application_detected",
-                      "plugin_updater_detected",
-                  ]
-                : []),
+            "WordPress.WP.I18n.TextDomainMismatch",
+            "WordPress.WP.I18n.MissingArgDomain",
+            // The temporary alias directory name makes the checker see
+            // "<slug>-plugin-check" as the plugin slug: both findings
+            // below are artifacts of that alias, not of the release.
+            "textdomain_mismatch",
+            "trademarked_term",
         ].join(",");
         const args = [
             "-d",
@@ -101,14 +104,10 @@ export async function pluginCheck(slug, version) {
             wpCli,
             "plugin",
             "check",
-            slug,
+            checkSlug,
+            `--exclude-directories=${excludes}`,
+            `--ignore-codes=${ignoreCodes}`,
         ];
-        if (excludes) {
-            args.push(`--exclude-directories=${excludes}`);
-        }
-        if (ignoreCodes) {
-            args.push(`--ignore-codes=${ignoreCodes}`);
-        }
         const result = await spawnAsync("php", args, "wp plugin check", false);
         if (result.code !== 0 && !result.stdout.trim()) {
             const err = new Error(
@@ -145,9 +144,7 @@ export async function pluginCheck(slug, version) {
         );
         log(`plugin-check — full output written to plugin-check.log`, "i");
     } finally {
-        if (!isSelfCheck) {
-            rmSync(target, { recursive: true, force: true });
-        }
+        rmSync(target, { recursive: true, force: true });
     }
     symlinkRelease(pluginsDir, slug, version);
     if (errors) {

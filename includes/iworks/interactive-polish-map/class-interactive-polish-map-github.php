@@ -105,12 +105,19 @@ class iworks_interactive_polish_map_github {
 	/**
 	 * Loads the plugin's translated strings.
 	 *
+	 * Kept for plugins not hosted on WordPress.org; since WP 4.6
+	 * wordpress.org loads translations for the plugin slug
+	 * automatically, so this is a no-op there.
+	 *
 	 * @since 2.1.0
 	 * @action init
 	 */
 	public function load_textdomain() {
+		if ( is_admin() ) {
+			return;
+		}
 		$dir = plugin_basename( $this->plugin_folder ) . '/languages';
-		load_plugin_textdomain( 'interactive-polish-map', false, $dir );
+		load_plugin_textdomain( 'interactive-polish-map', false, $dir ); // phpcs:ignore WordPress.WP.I18n -- the text domain is fixed by design.
 	}
 
 	/**

@@ -7,6 +7,18 @@
 				opacity: 0.8;
 			}
 		}
+		/**
+		 * anchors of districts without a link: not interactive,
+		 * no hover highlight either
+		 */
+		a.ipm-empty {
+			cursor: default;
+			path {
+				&:hover {
+					opacity: 1;
+				}
+			}
+		}
 	}
 	@media screen and ( min-width: #{ $width_m } ) {
 		&-left,

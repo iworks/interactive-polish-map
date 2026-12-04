@@ -13,13 +13,22 @@
         "menu": {
             "type": "string",
             "default": "hide"
+        },
+        "id": {
+            "type": "integer",
+            "default": 0
+        },
+        "hideEmpty": {
+            "type": "boolean",
+            "default": false
         }
     },
     "editorScript": "ipm_map-editor",
     "editorStyle": "ipm_map-editor",
-    "style": "ipm-block-map",
     "example": {
-        "size": 400,
-        "menu": "hide"
+        "attributes": {
+            "size": 400,
+            "menu": "hide"
+        }
     }
 }

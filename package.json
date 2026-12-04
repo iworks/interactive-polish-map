@@ -2,7 +2,7 @@
     "name": "interactive-polish-map",
     "title": "Interactive Polish Map",
     "homepage": "https://github.com/iworks/interactive-polish-map",
-    "version": "2.1.0",
+    "version": "2.0.0",
     "description": "The best way to convert a list of Polish regions into stylish clickable SVG map.",
     "tagline": "Interactive map of Poland with clickable provinces.",
     "repository": {
@@ -23,7 +23,7 @@
         "PHP": "8.0"
     },
     "tested": {
-        "WordPress": "6.7"
+        "WordPress": "7.2"
     },
     "license": "GPL-3.0",
     "scripts": {

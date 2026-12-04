@@ -8,6 +8,10 @@
  * @package interactive-polish-map
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	die;
+}
+
 /**
  * Define the plugin options structure.
  *

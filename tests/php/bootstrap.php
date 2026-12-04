@@ -242,6 +242,10 @@ function __( $text, $domain = 'default' ) {
 	return $text;
 }
 
+function esc_attr__( $text, $domain = 'default' ) {
+	return htmlspecialchars( $text, ENT_QUOTES );
+}
+
 // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
 function _e( $text, $domain = 'default' ) {
 	echo esc_html( $text );

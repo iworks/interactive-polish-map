@@ -4,7 +4,7 @@
  * Plugin URI:        http://iworks.pl/interactive-polish-map/
  * Description:       PLUGIN_DESCRIPTION
  * Requires at least: 5.6
- * Requires PHP:      7.2
+ * Requires PHP:      PLUGIN_REQUIRES_PHP
  * Version:           PLUGIN_VERSION
  * Author:            Marcin Pietrzak
  * Author URI:        http://iworks.pl/
@@ -45,33 +45,33 @@ if ( ! defined( 'WPINC' ) ) {
 	die;
 }
 
-$base     = dirname( __FILE__ );
-$includes = $base . '/includes';
+define( 'INTERACTIVE_POLISH_MAP_BASE', dirname( __FILE__ ) );
+define( 'INTERACTIVE_POLISH_MAP_INCLUDES', INTERACTIVE_POLISH_MAP_BASE . '/includes' );
 
 /**
  * require: Iworksinteractive-polish-map Class
  */
 if ( ! class_exists( 'iworks_interactive_polish_map' ) ) {
-	require_once $includes . '/iworks/class-interactive-polish-map.php';
+	require_once INTERACTIVE_POLISH_MAP_INCLUDES . '/iworks/class-interactive-polish-map.php';
 }
 /**
  * require: Iworksinteractive-polish-map Class
  */
 if ( ! class_exists( 'iworks_posttype_map' ) ) {
-	require_once $includes . '/iworks/posttypes/class-iworks-posttype-map.php';
+	require_once INTERACTIVE_POLISH_MAP_INCLUDES . '/iworks/posttypes/class-iworks-posttype-map.php';
 }
 
 
 /**
  * configuration
  */
-require_once $base . '/etc/options.php';
+require_once INTERACTIVE_POLISH_MAP_BASE . '/etc/options.php';
 
 /**
  * require: IworksOptions Class
  */
 if ( ! class_exists( 'iworks_options' ) ) {
-	require_once $includes . '/iworks/options/options.php';
+	require_once INTERACTIVE_POLISH_MAP_INCLUDES . '/iworks/options/options.php';
 }
 /**
  * load options

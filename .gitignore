@@ -8,6 +8,39 @@ bun.lockb
 # === Build outputs =======================================================
 release
 plugin-check.log
+*.log
+*.map
+.phpunit.result.cache
+coverage/
+
+# === Version control / hosting ===========================================
+.git/
+.gitlab/
+.gitlab-ci.yml
+.gitea/
+.bitbucket/
+*.orig
+*.rej
+
+# === Markdown (dev docs; readme tracked explicitly) ======================
+*.md
+!README.md
+
+# === Vendored licenses ===================================================
+assets/*/LICENSE*
+vendor/*/LICENSE*
+LICENSE.bundled
+
+# === LLM / agent files ===================================================
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.cursorrules
+.cursor/
+.aider*
+.windsurferules
+llms.txt
+llms-full.txt
 
 # === Tools (downloaded at install time) ==================================
 wp-cli.phar

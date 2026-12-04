@@ -153,6 +153,11 @@ export function copyRules(flavor) {
         { glob: "webpack.config.js", include: false },
         { glob: "release/**", include: false },
         { glob: ".sass-cache/**", include: false },
+        { glob: "plugin-check.log", include: false },
+        { glob: "**/*.log", include: false },
+        { glob: "**/*.scss", include: false },
+        { glob: "snippets/**", include: false },
+        { glob: "etc/**", include: false },
         { glob: "**/tests/**", include: false },
         { glob: "LICENSE", include: false },
         { glob: "**/LICENSE", include: false },
@@ -172,8 +177,11 @@ export function copyRules(flavor) {
     const flavorRules =
         flavor === "github"
             ? [
-                  // github (self-updater) flavor ships the full package
-                  // including readme.txt and .mo files.
+                  // github (self-updater) flavor: no readme.txt (the
+                  // WordPress.org readme would be misleading there)
+                  // and no *.mo files.
+                  { glob: "readme.txt", include: false },
+                  { glob: "**/*.mo", include: false },
                   { glob: "**/index.php", include: true },
               ]
             : // wporg: no asset sources, no github self-updater.
