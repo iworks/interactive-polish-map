@@ -19,6 +19,63 @@ Each map is a separate post: set a URL for any province you want to be clickable
 
 The map is fully responsive — no action from you is required.
 
+**Main features:**
+
+* Multiple maps — each map is a post with its own links and appearance settings.
+* **Interactive Polish Map** block, **[interactive-polish-map]** shortcode and a widget.
+* Per-map settings: size, voivodeships list position, color style, custom colors.
+* 16 voivodeships, each with an optional link (URL, `#fragment` or site-relative path).
+* Option to hide voivodeships without a link; the list shows only linked ones.
+* One-click import of the legacy (pre-2.0) configuration into a Default Map.
+
+== Frequently Asked Questions ==
+
+= How do I display a map? =
+
+There are three ways:
+
+1. **Block** — in the block editor, add the "Interactive Polish Map" block and pick a map.
+2. **Shortcode** — place `[interactive-polish-map]` (uses the Default Map) or `[interactive-polish-map id="X"]` where `X` is the map's ID. You can copy the shortcode with one click from the Maps list.
+3. **Widget** — Appearance > Widgets, add the "Interactive Polish Map" widget.
+
+= How do I link a voivodeship to a page or URL? =
+
+Edit the map (Maps > Edit), and in the **Voivodeships** metabox enter a URL for each province. Accepted values are:
+
+* full URLs: `https://example.com/page/`
+* in-page fragments: `#offers`
+* site-relative paths: `/about-us/`
+
+Voivodeships left empty are not clickable. With the "Hide voivodeships without link" option they disappear from the map; otherwise they keep their background but are not clickable, and the list shows only the linked voivodeships.
+
+= How do I mark a map as the default one? =
+
+Edit the map and enable the **Default Map** checkbox. A map marked as default is used by the shortcode and the block when no specific map is selected. There can be only one default map.
+
+= Can I have more than one map? =
+
+Yes. Every map is a separate post (Maps > Add New) with its own links and settings. Use the block, the shortcode with an `id`, or the widget to choose which map to display.
+
+= How do I change colors and size? =
+
+Go to **Settings > Interactive Polish Map** for global defaults, or edit a single map and use its **Settings** metabox: map size, voivodeships list position, color style (default, auto-adjust, or your own foreground/border colors).
+
+= Is the map responsive? =
+
+Yes. The map scales to the width of its container. No extra configuration is needed.
+
+= Does the plugin work with the block editor (Gutenberg)? =
+
+Yes. The "Interactive Polish Map" block is a native block; picking a map copies its settings into the block.
+
+= I used an older version of the plugin. Where did my settings go? =
+
+Nothing is lost. After the update, an admin notice will offer one-click import: your old options are converted into a "Default Map" post and the legacy options are removed. Every map is then editable separately.
+
+= Where can I report a bug or contribute code? =
+
+The plugin is developed on GitHub: [iworks/interactive-polish-map](https://github.com/iworks/interactive-polish-map). Bug reports and pull requests are welcome. The plugin's text domain is also ready for translation on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/interactive-polish-map/).
+
 == Installation ==
 
 There are 3 ways to install this plugin:
@@ -58,25 +115,25 @@ There are 3 ways to install this plugin:
 == Changelog ==
 
 = 2.0.0 - 2026-12-04 =
-* NEW: Maps are now posts (post type `iworks_map`) — each map has its own Voivodeships metabox with 16 province URL fields and a Settings metabox (size, list position, color style, colors, hide empty voivodeships) stored per map.
-* NEW: Shortcode accepts the map post: `[interactive-polish-map id="X"]` uses that map's links and settings; without `id` it falls back to the Default Map. Invalid ids fall back too.
-* NEW: One-click import of the previous configuration into a "Default Map" post — old options are migrated and removed.
-* NEW: Shortcode column on the Maps list table — copy `[interactive-polish-map id="X"]` with one click.
-* NEW: Voivodeship URLs accept full `https?://` URLs, in-page `#fragment` anchors, and site-relative `/path` values.
-* NEW: "Hide voivodeships without link" option — hides empty voivodeships on the map; when off, empty voivodeships keep their background but are not clickable.
-* NEW: The list shows only voivodeships that have a link.
-* NEW: Picking a map in the block editor copies the map's settings (size, list position, hide empty) into the block.
-* NEW: Custom REST endpoint `/interactive-polish-map/v1/maps` feeds the block editor map selector.
+* New: maps are now posts (post type `iworks_map`) — each map has its own Voivodeships metabox with 16 province URL fields and a Settings metabox (size, list position, color style, colors, hide empty voivodeships) stored per map.
+* New: the shortcode accepts the map post: `[interactive-polish-map id="X"]` uses that map's links and settings; without `id` it falls back to the Default Map. Invalid ids fall back too.
+* New: one-click import of the previous configuration into a "Default Map" post — old options are migrated and removed.
+* New: the shortcode column on the Maps list table — copy `[interactive-polish-map id="X"]` with one click.
+* New: voivodeship URLs accept full `https?://` URLs, in-page `#fragment` anchors, and site-relative `/path` values.
+* New: the "Hide voivodeships without link" option — hides empty voivodeships on the map; when off, empty voivodeships keep their background but are not clickable.
+* New: the list shows only voivodeships that have a link.
+* New: picking a map in the block editor copies the map's settings (size, list position, hide empty) into the block.
+* New: custom REST endpoint `/interactive-polish-map/v1/maps` feeds the block editor map selector.
 * The [iWorks Options](https://github.com/iworks/wordpress-options-class) module has been updated to 3.1.2.
 * The [iWorks Rate](https://github.com/iworks/iworks-rate) module has been updated to 2.3.3.
 * The build process has been migrated from Grunt to Bun (`bun run build`).
-* SECURITY: Added nonce and capability checks (`edit_post`) when saving Map meta fields.
-* SECURITY: Meta values are sanitized on save (dates stored as integers, strings via `sanitize_text_field()`).
-* SECURITY: Meta values are escaped in the admin list table (`esc_html()`).
-* SECURITY: Options sanitization improved — colors use `sanitize_hex_color()`, radio options are validated against allowlists.
-* SECURITY: Widget output is sanitized and escaped; removed broken cache and `extract()` usage.
-* SECURITY: Voivodeship URLs are strictly validated on save (only `http(s)`, `#fragment`, or site-relative paths; anything else is dropped).
-* FIXED: Widget translations were using a wrong text domain (`interactive_polish_map` instead of `interactive-polish-map`).
+* Security: added nonce and capability checks (`edit_post`) when saving Map meta fields.
+* Security: meta values are sanitized on save (dates stored as integers, strings via `sanitize_text_field()`).
+* Security: meta values are escaped in the admin list table (`esc_html()`).
+* Security: options sanitization improved — colors use `sanitize_hex_color()`, radio options are validated against allowlists.
+* Security: widget output is sanitized and escaped; removed broken cache and `extract()` usage.
+* Security: voivodeship URLs are strictly validated on save (only `http(s)`, `#fragment`, or site-relative paths; anything else is dropped).
+* Fixed: widget translations were using a wrong text domain (`interactive_polish_map` instead of `interactive-polish-map`).
 
 = 1.2.1 - 2025-01-18 =
 * The [iWorks Options](https://github.com/iworks/wordpress-options-class) module has been updated to 2.9.6.
