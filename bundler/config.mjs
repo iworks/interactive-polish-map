@@ -133,6 +133,8 @@ export function copyRules(flavor) {
         { glob: ".env*", include: false },
         { glob: ".opencode/**", include: false },
         { glob: ".playwright-mcp/**", include: false },
+        { glob: ".agents/**", include: false },
+        { glob: "skills-lock.json", include: false },
         { glob: "AGENTS.md", include: false },
         { glob: "**/AGENTS.md", include: false },
         { glob: "CHANGELOG.md", include: false },
@@ -186,7 +188,9 @@ export function copyRules(flavor) {
                   { glob: "**/*.mo", include: false },
                   { glob: "**/index.php", include: true },
               ]
-            : // wporg: no asset sources, no github self-updater.
+            : // wporg: no asset sources, no github self-updater, and no
+              // local .po/.mo files (translations come from
+              // translate.wordpress.org; only the .pot template ships).
               [
                   { glob: "assets/sass/**", include: false },
                   { glob: "assets/scripts/admin/src/**", include: false },
@@ -195,6 +199,8 @@ export function copyRules(flavor) {
                       glob: "**/class-interactive-polish-map-github.php",
                       include: false,
                   },
+                  { glob: "**/*.po", include: false },
+                  { glob: "**/*.mo", include: false },
               ];
     // The catch-all include must come LAST (first match wins, like grunt).
     return [...base, ...flavorRules, { glob: "**/*", include: true }];

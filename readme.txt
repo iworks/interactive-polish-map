@@ -114,6 +114,10 @@ There are 3 ways to install this plugin:
 
 == Changelog ==
 
+= 2.0.2 - 2026-xx-xx =
+* Fix: `skills-lock.json` (skills CLI lockfile, machine-local agent tooling) is no longer shipped in release ZIPs.
+* Fix: local `.po`/`.mo` files are no longer shipped in the WordPress.org ZIP — translations come from `translate.wordpress.org`; only the `.pot` template ships.
+
 = 2.0.1 - 2026-12-16 =
 * Fix: `etc/options.php` was missing from release ZIPs (excluded by build copy rules), causing a fatal error on activation — it now ships with every release.
 * Fix: output escaping in the assistance metaboxes (Plugin Check errors) — dynamic content, strings, and URL translations are now escaped.
