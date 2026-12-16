@@ -114,6 +114,11 @@ There are 3 ways to install this plugin:
 
 == Changelog ==
 
+= 2.0.1 - 2026-12-16 =
+* Fix: `etc/options.php` was missing from release ZIPs (excluded by build copy rules), causing a fatal error on activation — it now ships with every release.
+* Fix: output escaping in the assistance metaboxes (Plugin Check errors) — dynamic content, strings, and URL translations are now escaped.
+* New: release verification step (`bun run verify-release`, also part of every build) — checks versioning rules, require targets, and `php -l` over staged files.
+
 = 2.0.0 - 2026-12-04 =
 * New: maps are now posts (post type `iworks_map`) — each map has its own Voivodeships metabox with 16 province URL fields and a Settings metabox (size, list position, color style, colors, hide empty voivodeships) stored per map.
 * New: the shortcode accepts the map post: `[interactive-polish-map id="X"]` uses that map's links and settings; without `id` it falls back to the Default Map. Invalid ids fall back too.

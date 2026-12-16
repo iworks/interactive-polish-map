@@ -58,3 +58,4 @@ languages/*~
 # === Local tooling scratch ===============================================
 .playwright-mcp/
 .opencode/
+skills-lock.json

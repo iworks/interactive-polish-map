@@ -157,7 +157,9 @@ export function copyRules(flavor) {
         { glob: "**/*.log", include: false },
         { glob: "**/*.scss", include: false },
         { glob: "snippets/**", include: false },
-        { glob: "etc/**", include: false },
+        // etc/options.php is required at runtime by the main plugin file;
+        // only the dev SQL fixture must stay out of the release.
+        { glob: "etc/*.sql", include: false },
         { glob: "**/tests/**", include: false },
         { glob: "LICENSE", include: false },
         { glob: "**/LICENSE", include: false },

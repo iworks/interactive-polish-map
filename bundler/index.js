@@ -6,6 +6,7 @@
  *   build         — both flavors: build:github + build:wporg
  *   build:wporg   — production build → release/wporg/{name}.zip
  *   build:github  — production build + .mo → release/github/{name}.zip
+ *   verify-release — re-verify existing staged releases (versioning, requires, php -l)
  *   make-pot      — translations only (.pot + .po update)
  *   update-libs   — update the vendored iWorks libraries (git submodules)
  *
@@ -31,6 +32,7 @@ import { prettierFile } from "./tools.mjs";
 import { makeZip } from "./makeZip.mjs";
 import { makePot } from "./makePot.mjs";
 import { pluginCheck } from "./pluginCheck.mjs";
+import { verifyRelease } from "./verifyRelease.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -54,7 +56,7 @@ function printError(error) {
 async function build(flavor) {
 	const start = Date.now();
 	try {
-		const steps = 6;
+		const steps = 7;
 		const bar = new ProgressBar(steps);
 		bar.tick("clean");
 		await cleanCompiled();
@@ -67,6 +69,15 @@ async function build(flavor) {
 		await makePot(flavor === "github");
 		bar.tick("zip");
 		await makeZip(flavor);
+		bar.tick("verify");
+		await verifyRelease(
+			join(config.releaseDir, flavor, config.version, config.name),
+			flavor,
+			{
+				INTERACTIVE_POLISH_MAP_BASE: ".",
+				INTERACTIVE_POLISH_MAP_INCLUDES: "includes",
+			},
+		);
 		bar.tick("done");
 		log(
 			`BUILD OK (${flavor}) in ${((Date.now() - start) / 1000).toFixed(2)}s`,
@@ -199,6 +210,18 @@ const modes = {
 	"build:github": () => build("github"),
 	"make-pot": () => executionTime("make-pot", () => makePot(false)),
 	"update-libs": () => updateLibraries(),
+	"verify-release": async () => {
+		for (const flavor of ["github", "wporg"]) {
+			await verifyRelease(
+				join(config.releaseDir, flavor, config.version, config.name),
+				flavor,
+				{
+					INTERACTIVE_POLISH_MAP_BASE: ".",
+					INTERACTIVE_POLISH_MAP_INCLUDES: "includes",
+				},
+			);
+		}
+	},
 	"plugin-check": async () => {
 		await pluginCheck(config.name, config.version);
 	},

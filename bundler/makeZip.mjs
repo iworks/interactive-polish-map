@@ -127,7 +127,14 @@ function indexGuard(dir) {
 export async function makeZip(flavor) {
     const versionDir = join(root, config.releaseDir, flavor, config.version);
     const stagingDir = join(versionDir, config.name);
-    const zipPath = join(root, config.releaseDir, flavor, `${config.name}.zip`);
+    // wp.org downloads convention: <slug>.<version>.zip — dot separator is
+    // deliberate (slugs are [a-z0-9-], so the split is unambiguous).
+    const zipPath = join(
+        root,
+        config.releaseDir,
+        flavor,
+        `${config.name}.${config.version}.zip`,
+    );
 
     // Clean previous build (grunt clean parity).
     rmSync(versionDir, { recursive: true, force: true });
@@ -156,6 +163,14 @@ export async function makeZip(flavor) {
         const output = createWriteStream(zipPath);
         const archive = archiver("zip", { zlib: { level: 9 } });
         output.on("close", resolveZip);
+        output.on("error", rejectZip);
+        // Tolerate ENOENT warnings, reject anything else (skill: unhandled
+        // warnings crash the process).
+        archive.on("warning", (error) => {
+            if (error?.code !== "ENOENT") {
+                rejectZip(error);
+            }
+        });
         archive.on("error", rejectZip);
         archive.pipe(output);
         archive.directory(`${versionDir}/`, false);

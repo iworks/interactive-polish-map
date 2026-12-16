@@ -138,14 +138,14 @@ function iworks_interactive_polish_map_options() {
 function iworks_interactive_polish_map_options_need_assistance( $iworks_interactive_polish_map ) {
 	$content = apply_filters( 'iworks_rate_assistance', '', 'interactive-polish-map' );
 	if ( ! empty( $content ) ) {
-		echo $content;
+		echo wp_kses_post( $content );
 		return;
 	}
 
 	?>
-<p><?php _e( 'We are waiting for your message', 'interactive-polish-map' ); ?></p>
+<p><?php esc_html_e( 'We are waiting for your message', 'interactive-polish-map' ); ?></p>
 <ul>
-	<li><a href="<?php _ex( 'https://wordpress.org/support/plugin/interactive-polish-map/', 'link to support forum on WordPress.org', 'interactive-polish-map' ); ?>"><?php _e( 'WordPress Help Forum', 'interactive-polish-map' ); ?></a></li>
+	<li><a href="<?php echo esc_url( _x( 'https://wordpress.org/support/plugin/interactive-polish-map/', 'link to support forum on WordPress.org', 'interactive-polish-map' ) ); ?>"><?php esc_html_e( 'WordPress Help Forum', 'interactive-polish-map' ); ?></a></li>
 </ul>
 	<?php
 }
@@ -158,14 +158,14 @@ function iworks_interactive_polish_map_options_need_assistance( $iworks_interact
 function iworks_interactive_polish_map_options_loved_this_plugin( $iworks_interactive_polish_map ) {
 	$content = apply_filters( 'iworks_rate_love', '', 'interactive-polish-map' );
 	if ( ! empty( $content ) ) {
-		echo $content;
+		echo wp_kses_post( $content );
 		return;
 	}
 	?>
-<p><?php _e( 'Below are some links to help spread this plugin to other users', 'interactive-polish-map' ); ?></p>
+<p><?php esc_html_e( 'Below are some links to help spread this plugin to other users', 'interactive-polish-map' ); ?></p>
 <ul>
-	<li><a href="https://wordpress.org/support/plugin/interactive-polish-map/reviews/#new-post"><?php _e( 'Give it a five stars on WordPress.org', 'interactive-polish-map' ); ?></a></li>
-	<li><a href="<?php _ex( 'https://wordpress.org/plugins/interactive-polish-map/', 'plugin home page on WordPress.org', 'interactive-polish-map' ); ?>"><?php _e( 'Link to it so others can easily find it', 'interactive-polish-map' ); ?></a></li>
+	<li><a href="https://wordpress.org/support/plugin/interactive-polish-map/reviews/#new-post"><?php esc_html_e( 'Give it a five stars on WordPress.org', 'interactive-polish-map' ); ?></a></li>
+	<li><a href="<?php echo esc_url( _x( 'https://wordpress.org/plugins/interactive-polish-map/', 'plugin home page on WordPress.org', 'interactive-polish-map' ) ); ?>"><?php esc_html_e( 'Link to it so others can easily find it', 'interactive-polish-map' ); ?></a></li>
 </ul>
 	<?php
 }
